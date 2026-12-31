@@ -10,5 +10,5 @@ export const avatargroupMeta = {
     },
   ],
   aliases: ["collaborators", "faces"],
-  example: "<AvatarGroup people={[{ name: \"Ernando Taufiq\" }, { name: \"My Store\" }]} />",
+  example: "<AvatarGroup people={[{ name: \"Store owner\" }, { name: \"My Store\" }]} />",
 } satisfies ComponentMeta;

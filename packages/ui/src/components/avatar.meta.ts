@@ -10,5 +10,5 @@ export const avatarMeta = {
     },
   ],
   aliases: ["initials", "profile image"],
-  example: "<Avatar name=\"Ernando Taufiq\" />",
+  example: "<Avatar name=\"Store owner\" />",
 } satisfies ComponentMeta;

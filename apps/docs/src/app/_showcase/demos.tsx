@@ -173,14 +173,14 @@ export const demos: Record<string, React.ComponentType> = {
   ),
   "avatar": () => (
     <Stack>
-      <Row><Avatar name="Ernando Taufiq" /><Avatar name="My Store" /><Avatar name="Ayu Lestari" /><Avatar name="Budi Santoso" /></Row>
-      <Row><Avatar name="Ernando Taufiq" size="sm" /><Avatar name="My Store" size="md" /><Avatar name="Ayu Lestari" size="lg" /></Row>
+      <Row><Avatar name="Store owner" /><Avatar name="My Store" /><Avatar name="Ayu Lestari" /><Avatar name="Budi Santoso" /></Row>
+      <Row><Avatar name="Store owner" size="sm" /><Avatar name="My Store" size="md" /><Avatar name="Ayu Lestari" size="lg" /></Row>
     </Stack>
   ),
   "avatar-group": () => (
     <Stack>
-      <AvatarGroup people={[{ name: "Ernando Taufiq" }, { name: "My Store" }, { name: "Ayu Lestari" }, { name: "Budi Santoso" }]} />
-      <AvatarGroup people={[{ name: "Ernando Taufiq" }, { name: "My Store" }]} />
+      <AvatarGroup people={[{ name: "Store owner" }, { name: "My Store" }, { name: "Ayu Lestari" }, { name: "Budi Santoso" }]} />
+      <AvatarGroup people={[{ name: "Store owner" }, { name: "My Store" }]} />
     </Stack>
   ),
   "badge": () => (

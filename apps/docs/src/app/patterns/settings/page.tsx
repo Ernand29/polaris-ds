@@ -78,7 +78,7 @@ export default function SettingsPattern() {
           <aside className="flex flex-col gap-3">
             <Card radius="lg" className="flex flex-col gap-3 p-4">
               <span className="text-heading-md text-content-primary">Store profile</span>
-              <div className="flex items-center gap-2"><Avatar name="Ernando Taufiq" /><div className="flex flex-col"><span className="text-label-md text-content-primary">Ernando Taufiq</span><span className="text-body-sm text-content-secondary">Owner · Indonesia</span></div></div>
+              <div className="flex items-center gap-2"><Avatar name="Store owner" /><div className="flex flex-col"><span className="text-label-md text-content-primary">Store owner</span><span className="text-body-sm text-content-secondary">Owner · Indonesia</span></div></div>
               <Button variant="secondary" size="sm">Edit profile</Button>
             </Card>
             <Card radius="lg" className="flex flex-col gap-2 p-4">
