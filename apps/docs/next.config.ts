@@ -2,6 +2,8 @@ import { join } from "node:path";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  agentRules: false,
+  experimental: { agentUpgrade: false },
   transpilePackages: ["@polaris-ds/ui"],
   turbopack: {
     root: join(import.meta.dirname, "../.."),
