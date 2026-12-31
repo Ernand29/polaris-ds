@@ -2,6 +2,7 @@ import { Github } from "lucide-react";
 import { Snippet } from "@polaris-ds/ui/components/snippet";
 import { motion, roleHex, typography } from "@polaris-ds/ui/lib/design-tokens.generated";
 import { componentRegistry } from "./registry";
+import { iconCount } from "./icons";
 
 /** Landing hero at #top, sized like geist-ds: 64px title, 20/36 intro, stat strip, one-line source snippet. */
 export function Hero() {
@@ -10,7 +11,7 @@ export function Hero() {
     { value: Object.keys(roleHex).length, label: "Color roles" },
     { value: Object.keys(typography).length, label: "Type presets" },
     { value: Object.keys(motion).length, label: "Motion tokens" },
-    { value: 58, label: "Icons" },
+    { value: iconCount, label: "Icons" },
   ];
   return (
     <section className="flex flex-col px-6 pb-12 pt-12 md:px-10">
