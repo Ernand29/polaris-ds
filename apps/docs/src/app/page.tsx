@@ -4,12 +4,10 @@ import { ShopifyLogo } from "@polaris-ds/ui/components/shopify-logo";
 import { ThemeSwitcher } from "@polaris-ds/ui/components/theme-switcher";
 import { buttonVariants } from "@polaris-ds/ui/lib/button-variants";
 import { exampleLinks, foundationLinks, patternLinks, sections } from "./_showcase/registry";
-import { ShowcaseGrid } from "./_showcase/showcase-grid";
+import { ShowcaseSection } from "./_showcase/showcase-grid";
 import { Foundations } from "./_showcase/foundations";
-import { NotificationSettingsExample } from "./_showcase/examples";
+import { ExamplesSection } from "./_showcase/examples";
 import { Hero } from "./_showcase/hero";
-
-
 
 function NavLabel({ children }: { children: React.ReactNode }) {
   return <span className="px-2 pb-1 text-body-sm font-medium text-content-tertiary">{children}</span>;
@@ -68,29 +66,9 @@ export default function Home() {
 
         <main id="top" className="min-w-0 flex-1 bg-surface-card">
           <Hero />
-
           <Foundations />
-
-          {sections.map((s) => (
-            <section key={s.id} id={s.id} className="scroll-mt-14 border-t border-border-secondary px-6 py-12 md:px-10">
-              <header className="mb-6 flex max-w-2xl flex-col gap-1.5">
-                <span className="font-mono text-mono-sm text-content-tertiary">Components</span>
-                <h2 className="text-display-sm text-content-primary">{s.title}</h2>
-                <p className="text-body-md text-content-secondary">{s.note}</p>
-              </header>
-              <ShowcaseGrid components={[...s.components]} />
-            </section>
-          ))}
-
-          <section id="example-notifications" className="scroll-mt-14 border-t border-border-secondary px-6 py-12 md:px-10">
-            <header className="mb-6 flex max-w-2xl flex-col gap-1.5">
-              <span className="font-mono text-mono-sm text-content-tertiary">Examples</span>
-              <h2 className="text-display-sm text-content-primary">Notification settings</h2>
-              <p className="text-body-md text-content-secondary">A composite screen built only from the package: SettingsLayout, Card, RadioGroup, Checkbox, Select, Input, Banner and Button — the admin equivalent of geist’s “together” example.</p>
-            </header>
-            <NotificationSettingsExample />
-          </section>
-
+          {sections.map((s) => <ShowcaseSection key={s.id} section={s} />)}
+          <ExamplesSection />
           <footer className="border-t border-border-secondary px-6 py-8 text-body-sm text-content-tertiary md:px-10">Polaris Admin design system · unofficial · built with Next.js 16, Tailwind v4 and React 19.</footer>
         </main>
       </div>

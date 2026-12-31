@@ -71,3 +71,17 @@ export function NotificationSettingsExample() {
     </div>
   );
 }
+
+/** Section wrapper (group label, 32px title, note) matching the component sections. */
+export function ExamplesSection() {
+  return (
+    <section id="example-notifications" className="scroll-mt-16 border-t border-border-secondary px-6 py-14 md:px-10">
+      <header className="mb-6 flex max-w-2xl flex-col gap-2">
+        <p className="text-body-md text-content-tertiary">Examples</p>
+        <h2 className="text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-content-primary">Notification settings</h2>
+        <p className="text-body-lg leading-[26px] text-content-secondary">One real screen built only from the system — the admin equivalent of geist’s “together” example.</p>
+      </header>
+      <NotificationSettingsExample />
+    </section>
+  );
+}
