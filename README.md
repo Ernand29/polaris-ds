@@ -3,13 +3,16 @@
 A code implementation of the **Shopify Admin (Polaris)** design system, measured from the live admin of store `akhm2z-0k`: **85 React components**, tokens and motion on Next.js 16, Tailwind v4 and React 19, with a validator and lint rules that keep screens on-system.
 
 > Unofficial. Not affiliated with or endorsed by Shopify. "Shopify", "Polaris" and the Shopify logo are trademarks of Shopify Inc.
+>
+> **Inspired by [geist-ds](https://github.com/julianromli/geist-ds)** by Julian Romli — this project follows its structure: `DESIGN.md` as the single source of truth, generated theme + typed tokens, one `.meta.ts` per component, a validator + lint that keep screens on-system, and a showcase plus pattern screens. Thank you for the blueprint.
 
 ![The showcase home page: sidebar of foundations and component groups next to the Polaris Admin intro and token counts](.github/assets/showcase.png)
 
 ## Highlights
 
+- **Inspired by geist-ds.** The architecture mirrors [julianromli/geist-ds](https://github.com/julianromli/geist-ds): tokens in Markdown → generated theme, component metadata, validator, showcase and patterns — rebuilt for the Shopify Admin (Polaris) look and tokens.
 - **One source of truth.** Colors, typography, radii, shadows, spacing and motion live in [`packages/ui/DESIGN.md`](packages/ui/DESIGN.md). A generator turns it into Tailwind v4 theme CSS and typed TypeScript tokens (`bun run ds:theme`).
-- **Semantic color roles.** 106 roles (`bg-surface-card`, `text-content-secondary`, `border-border-focus`, `shadow-input-focus`…) with dark twins, so light and dark follow from one `.dark` class.
+- **Semantic color roles.** 108 roles (`bg-surface-card`, `text-content-secondary`, `border-border-focus`, `shadow-input-focus`…) with dark twins, so light and dark follow from one `.dark` class.
 - **85 components, each with rules.** Every component ships with a `.meta.ts` holding when not to use it, what to use instead, aliases, motion and a canonical example. The showcase renders all of them live.
 - **Enforced, not just documented.** `bun run ds:validate` fails if generated files drift from `DESIGN.md`, if a component lacks meta, if the showcase registry misses one, or if components/screens use raw hex colors. ESLint (`@shadcn/lint`) blocks raw colors, off-token arbitrary values and restyling.
 - **Motion that respects the user.** Transitions read `--motion-*` tokens; `prefers-reduced-motion` zeroes them; press, field focus, popup, backdrop and drawer recipes are shared.
@@ -113,3 +116,9 @@ Run these from the repository root.
 - **Coding agents:** [`AGENTS.md`](AGENTS.md) holds the rules.
 
 Token values and component geometry were measured from the live Shopify admin (computed CSS custom properties `--p-*` and computed styles). The public [Polaris API reference](https://shopify.dev/docs/api/polaris) was used as a naming and guidance cross-check for component inventory and usage rules.
+
+## Credits & inspiration
+
+- **Inspired by [geist-ds](https://github.com/julianromli/geist-ds)** by [Julian Romli](https://github.com/julianromli) — the repository layout (`packages/ui` + `apps/docs`), the `DESIGN.md` → generated theme pipeline, per-component `.meta.ts` files, the validator/ESLint enforcement and the showcase + pattern screens are modelled on that project.
+- Tokens and visual specs were measured from the live Shopify Admin (store `akhm2z-0k`); the public [Polaris API reference](https://shopify.dev/docs/api/polaris) was used as a naming/guidance cross-check.
+- Unofficial, not affiliated with or endorsed by Shopify or Vercel. "Shopify", "Polaris" and the Shopify logo are trademarks of Shopify Inc.

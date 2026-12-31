@@ -3,18 +3,13 @@ import { Badge } from "@polaris-ds/ui/components/badge";
 import { ShopifyLogo } from "@polaris-ds/ui/components/shopify-logo";
 import { ThemeSwitcher } from "@polaris-ds/ui/components/theme-switcher";
 import { buttonVariants } from "@polaris-ds/ui/lib/button-variants";
-import { componentRegistry, exampleLinks, foundationLinks, patternLinks, sections } from "./_showcase/registry";
+import { exampleLinks, foundationLinks, patternLinks, sections } from "./_showcase/registry";
 import { ShowcaseGrid } from "./_showcase/showcase-grid";
 import { Foundations } from "./_showcase/foundations";
 import { NotificationSettingsExample } from "./_showcase/examples";
+import { Hero } from "./_showcase/hero";
 
-const stats = [
-  { value: componentRegistry.length, label: "Components" },
-  { value: 106, label: "Color roles" },
-  { value: 15, label: "Type presets" },
-  { value: 18, label: "Shadows" },
-  { value: patternLinks.length, label: "Pattern screens" },
-];
+
 
 function NavLabel({ children }: { children: React.ReactNode }) {
   return <span className="px-2 pb-1 text-body-sm font-medium text-content-tertiary">{children}</span>;
@@ -72,23 +67,7 @@ export default function Home() {
         </aside>
 
         <main id="top" className="min-w-0 flex-1 bg-surface-card">
-          <section className="flex flex-col gap-4 px-6 pb-10 pt-12 md:px-10">
-            <span className="font-mono text-mono-sm text-content-tertiary">Shopify Admin · measured from store akhm2z-0k</span>
-            <h1 className="max-w-2xl text-display-lg text-content-primary">Polaris Admin design system</h1>
-            <p className="max-w-2xl text-body-lg text-content-secondary">Tokens, components and motion taken from the live Shopify admin. Unofficial — not affiliated with or endorsed by Shopify. Components use only semantic roles; screens may pass layout classes and nothing else.</p>
-            <div className="mt-2 flex flex-wrap gap-2">
-              <a href="/patterns/home" className={buttonVariants({ variant: "primary" })}>Open patterns</a>
-              <a href="/patterns/add-product" className={buttonVariants({ variant: "secondary" })}>Add product screen</a>
-            </div>
-            <div className="mt-4 flex flex-wrap gap-3">
-              {stats.map((s) => (
-                <div key={s.label} className="flex min-w-28 flex-col rounded-lg bg-surface-subtle px-4 py-3">
-                  <span className="text-display-sm text-content-primary">{s.value}</span>
-                  <span className="text-body-sm text-content-secondary">{s.label}</span>
-                </div>
-              ))}
-            </div>
-          </section>
+          <Hero />
 
           <Foundations />
 
