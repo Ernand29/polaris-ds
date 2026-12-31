@@ -15,7 +15,7 @@ export function Hero() {
   return (
     <section className="flex flex-col px-6 pb-12 pt-12 md:px-10">
       <span className="inline-flex h-6 w-fit items-center rounded-pill bg-surface-subtle px-2 text-[11px] font-medium text-content-secondary">
-        Unofficial · ported 1:1 from Shopify Admin
+        Unofficial · ported 1:1 from Paper
       </span>
       <h1 className="mt-5 max-w-4xl text-[42px] font-semibold leading-[1.02] tracking-[-0.06em] text-content-primary md:text-[64px] md:leading-[64px]">
         Polaris Admin Design System
