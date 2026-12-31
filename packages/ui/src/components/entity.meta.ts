@@ -10,5 +10,5 @@ export const entityMeta = {
     },
   ],
   aliases: ["list row", "summary row"],
-  example: "<Entity title=\"My Store\" subtitle=\"akhm2z-0k.myshopify.com\" action={<ChevronRight />} />",
+  example: "<Entity title=\"My Store\" subtitle=\"my-store.myshopify.com\" action={<ChevronRight />} />",
 } satisfies ComponentMeta;

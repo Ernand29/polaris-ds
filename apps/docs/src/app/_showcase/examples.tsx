@@ -31,7 +31,7 @@ type Prefs = {
   replyTo: string;
 };
 
-const DEFAULTS: Prefs = { newOrder: true, refunds: true, lowStock: false, shipping: "all", digest: "daily", replyTo: "ernando.taufiq29@gmail.com" };
+const DEFAULTS: Prefs = { newOrder: true, refunds: true, lowStock: false, shipping: "all", digest: "daily", replyTo: "owner@example.com" };
 const STORAGE_KEY = "polaris-notification-settings";
 const DIGEST_LABEL: Record<Prefs["digest"], string> = { realtime: "As they happen", daily: "Daily summary · 08:00", weekly: "Weekly summary · Monday" };
 

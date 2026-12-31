@@ -1,6 +1,6 @@
 # AGENTS.md — working on polaris-ds
 
-Polaris Admin design system, measured from the live Shopify admin (store `akhm2z-0k`). Unofficial, not affiliated with Shopify.
+Polaris Admin design system, measured from the live Shopify admin (store `my-store`). Unofficial, not affiliated with Shopify.
 
 ## Source of truth
 - `packages/ui/DESIGN.md` holds every token (color roles, type presets, radii, shadows, motion). Edit it, then run `bun run ds:theme`. Never edit `*.generated.*`.

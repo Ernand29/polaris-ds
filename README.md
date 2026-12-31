@@ -1,6 +1,6 @@
 # Polaris Admin Design System
 
-A code implementation of the **Shopify Admin (Polaris)** design system, measured from the live admin of store `akhm2z-0k`: **85 React components**, tokens and motion on Next.js 16, Tailwind v4 and React 19, with a validator and lint rules that keep screens on-system.
+A code implementation of the **Shopify Admin (Polaris)** design system, measured from the live admin of store `my-store`: **85 React components**, tokens and motion on Next.js 16, Tailwind v4 and React 19, with a validator and lint rules that keep screens on-system.
 
 > Unofficial. Not affiliated with or endorsed by Shopify. "Shopify", "Polaris" and the Shopify logo are trademarks of Shopify Inc.
 >
@@ -20,7 +20,7 @@ A code implementation of the **Shopify Admin (Polaris)** design system, measured
 
 ## Screenshots
 
-The showcase renders every component in every state; foundations are shown in use (contrast matrix, measured typography, playable motion tiles, 117 icons). Pattern screens are built only from the package's components and color roles.
+The showcase renders every component in every state; foundations are shown in use (contrast matrix, measured typography, playable motion tiles, 117 icons). Pattern screens are built only from the package's components and color roles; the Home dashboard image is the manual 1:1 rebuild of the live Shopify admin home.
 
 <table>
   <tr>
@@ -32,11 +32,11 @@ The showcase renders every component in every state; foundations are shown in us
     <td align="center"><sub>Showcase: feedback &amp; status, dark mode</sub></td>
   </tr>
   <tr>
-    <td><img src=".github/assets/pattern-home.webp" alt="Home dashboard pattern: dark admin sidebar, welcome heading, prompt composer and three setup cards"></td>
+    <td><img src=".github/assets/pattern-home.webp" alt="Home dashboard: manual 1:1 rebuild of the Shopify admin home — dark sidebar, trial lock bar, welcome heading, prompt composer and three setup cards"></td>
     <td><img src=".github/assets/pattern-add-product.webp" alt="Add product pattern: media tile, title, rich text toolbar, options collapse, price field and right rail"></td>
   </tr>
   <tr>
-    <td align="center"><sub>Pattern: home dashboard</sub></td>
+    <td align="center"><sub>Home dashboard — manual 1:1 rebuild</sub></td>
     <td align="center"><sub>Pattern: add product</sub></td>
   </tr>
   <tr>
@@ -149,5 +149,5 @@ Token values and component geometry were measured from the live Shopify admin (c
 ## Credits & inspiration
 
 - **Inspired by [geist-ds](https://github.com/julianromli/geist-ds)** by [Julian Romli](https://github.com/julianromli) — the repository layout (`packages/ui` + `apps/docs`), the `DESIGN.md` → generated theme pipeline, per-component `.meta.ts` files, the validator/ESLint enforcement, the showcase layout (sidebar, hero, section shell, container-query grid, wide cells, footer) and the pattern screens are modelled on that project.
-- Design values (colors, type, radii, shadows, motion, component tones) come from the live Shopify Admin of store `akhm2z-0k`; the public [Polaris API reference](https://shopify.dev/docs/api/polaris) was used as a naming/guidance cross-check.
+- Design values (colors, type, radii, shadows, motion, component tones) come from the live Shopify Admin of store `my-store`; the public [Polaris API reference](https://shopify.dev/docs/api/polaris) was used as a naming/guidance cross-check.
 - Unofficial, not affiliated with or endorsed by Shopify or Vercel. "Shopify", "Polaris" and the Shopify logo are trademarks of Shopify Inc.

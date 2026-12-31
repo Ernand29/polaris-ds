@@ -3,7 +3,7 @@ version: alpha
 name: Polaris Admin
 description: >-
   Shopify Admin (Polaris) design system, measured from the live admin of the
-  akhm2z-0k store: colors, type, radii, elevation and motion. Primitives keep
+  my-store store: colors, type, radii, elevation and motion. Primitives keep
   Polaris names; components use only the roles below. Edit this file, then run
   `bun run ds:theme` to regenerate the theme.
 
@@ -467,7 +467,7 @@ motion:
 
 Unofficial, for study. Not affiliated with or endorsed by Shopify. "Shopify", "Polaris" and the Shopify logo are trademarks of Shopify Inc.
 
-This file is the single source of truth. Every color, type preset, radius, shadow, height and motion value below was measured from the live Shopify admin (store `akhm2z-0k`, locale `en-ID`) in the browser: computed CSS custom properties for `--p-*` tokens, and computed styles on rendered elements.
+This file is the single source of truth. Every color, type preset, radius, shadow, height and motion value below was measured from the live Shopify admin (store `my-store`, locale `en-ID`) in the browser: computed CSS custom properties for `--p-*` tokens, and computed styles on rendered elements.
 
 ## How to work here
 

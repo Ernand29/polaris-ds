@@ -232,7 +232,7 @@ export const demos: Record<string, React.ComponentType> = {
     <Stack>
       <Card title="Business details" subtitle="Store entity used for taxes and payments"><div className="px-4 pb-4 text-body-md text-content-secondary">My Store - entity · Indonesia</div></Card>
       <Card radius="xl"><div className="p-4 text-body-md text-content-secondary">Plain card · radius xl</div></Card>
-      <Card title="Store contact" actions={<Button variant="tertiary" size="sm">Edit</Button>}><div className="px-4 pb-4 text-body-md text-content-secondary">ernando.taufiq29@gmail.com</div></Card>
+      <Card title="Store contact" actions={<Button variant="tertiary" size="sm">Edit</Button>}><div className="px-4 pb-4 text-body-md text-content-secondary">owner@example.com</div></Card>
     </Stack>
   ),
   "checkbox": () => (
@@ -291,7 +291,7 @@ export const demos: Record<string, React.ComponentType> = {
   ),
   "copy-button": () => (
     <Stack>
-      <Row><CopyButton value="akhm2z-0k.myshopify.com" /><CopyButton value="https://github.com/Ernand29/polaris-ds" label="Copy URL" /></Row>
+      <Row><CopyButton value="my-store.myshopify.com" /><CopyButton value="https://github.com/Ernand29/polaris-ds" label="Copy URL" /></Row>
     </Stack>
   ),
   "description": () => (
@@ -326,7 +326,7 @@ export const demos: Record<string, React.ComponentType> = {
   ),
   "entity": () => (
     <Stack>
-      <Entity icon={<Package className="size-4" />} title="My Store" subtitle="akhm2z-0k.myshopify.com" action={<ChevronRight className="size-4 text-icon-secondary" />} />
+      <Entity icon={<Package className="size-4" />} title="My Store" subtitle="my-store.myshopify.com" action={<ChevronRight className="size-4 text-icon-secondary" />} />
       <Entity icon={<Tag className="size-4" />} title="Linen shirt" subtitle="Active · 24 in stock · Rp 149.000" />
     </Stack>
   ),
@@ -625,7 +625,7 @@ export const demos: Record<string, React.ComponentType> = {
   ),
   "text-with-copy-button": () => (
     <Stack>
-      <TextWithCopyButton label="Store domain" value="akhm2z-0k.myshopify.com" />
+      <TextWithCopyButton label="Store domain" value="my-store.myshopify.com" />
       <TextWithCopyButton value="gid://shopify/Order/1003" />
     </Stack>
   ),

@@ -10,5 +10,5 @@ export const copybuttonMeta = {
     },
   ],
   aliases: ["clipboard"],
-  example: "<CopyButton value=\"akhm2z-0k.myshopify.com\" />",
+  example: "<CopyButton value=\"my-store.myshopify.com\" />",
 } satisfies ComponentMeta;

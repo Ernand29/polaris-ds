@@ -63,7 +63,7 @@ export function TypographySpecimen() {
           <span className="font-mono text-[12px] leading-5 text-content-secondary">text-{name}</span>
           <span className="font-mono text-[12px] leading-5 text-content-tertiary">{specs[i] ?? fallback(t)}</span>
           <span ref={(el) => { refs.current[i] = el; }} className={`${typeClass[name]} truncate text-content-primary`}>
-            {name.startsWith("mono") ? "akhm2z-0k.myshopify.com" : name.startsWith("display") ? "Order #1003 has been paid" : "Order #1003 is ready to fulfill"}
+            {name.startsWith("mono") ? "my-store.myshopify.com" : name.startsWith("display") ? "Order #1003 has been paid" : "Order #1003 is ready to fulfill"}
           </span>
         </div>
       ))}

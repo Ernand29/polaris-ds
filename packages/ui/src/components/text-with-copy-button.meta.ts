@@ -10,5 +10,5 @@ export const textwithcopybuttonMeta = {
     },
   ],
   aliases: ["copyable text"],
-  example: "<TextWithCopyButton value=\"akhm2z-0k.myshopify.com\" label=\"Domain\" />",
+  example: "<TextWithCopyButton value=\"my-store.myshopify.com\" label=\"Domain\" />",
 } satisfies ComponentMeta;

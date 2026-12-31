@@ -56,7 +56,7 @@ export default function SettingsPattern() {
             <div className="flex flex-col gap-2">
               <h3 className="text-heading-lg text-content-primary">Store contact details</h3>
               <Card radius="lg" className="divide-y divide-border-secondary">
-                <div className="flex items-center justify-between px-4 py-3.5"><Entity icon={<StoreIcon className="size-4" />} title="My Store" subtitle="ernando.taufiq29@gmail.com · No phone number" /><ChevronRight className="size-4 text-icon-secondary" /></div>
+                <div className="flex items-center justify-between px-4 py-3.5"><Entity icon={<StoreIcon className="size-4" />} title="My Store" subtitle="owner@example.com · No phone number" /><ChevronRight className="size-4 text-icon-secondary" /></div>
                 <div className="flex items-center justify-between px-4 py-3.5"><Entity icon={<MapPin className="size-4" />} title="Store address" subtitle="Indonesia" /><ChevronRight className="size-4 text-icon-secondary" /></div>
               </Card>
             </div>
