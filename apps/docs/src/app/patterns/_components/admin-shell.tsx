@@ -32,7 +32,7 @@ export function AdminShell({ active, children }: { active: string; children: Rea
         <div className="mt-1 flex flex-col gap-0.5 border-t border-nav-border pt-2">
           <a href="/patterns/settings" className="flex h-[30px] items-center gap-2.5 rounded-[12px] px-2.5 text-label-md text-nav-foreground-soft hover:bg-nav-item-hover"><Settings className="size-4" /> Settings</a>
           <div className="flex h-[30px] items-center gap-2.5 px-2.5">
-            <span className="grid size-5 place-items-center rounded-[6px] bg-brand-yellow text-[9px] font-semibold text-content-primary">MS</span>
+            <span className="grid size-5 place-items-center rounded-[6px] bg-brand-yellow text-[9px] font-semibold text-content-on-brand-yellow">MS</span>
             <span className="text-label-md font-[450] text-nav-foreground-soft">My Store</span>
           </div>
         </div>

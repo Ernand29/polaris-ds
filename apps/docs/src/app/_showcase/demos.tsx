@@ -463,6 +463,7 @@ export const demos: Record<string, React.ComponentType> = {
     <Stack>
       <Row><PieGauge value={0} label="Empty" /><PieGauge value={40} label="Profile completeness" /><PieGauge value={100} label="Complete" /></Row>
       <Row><PieGauge value={65} size={40} label="Small" /><PieGauge value={65} size={72} label="Large" /></Row>
+      <Row><PieGauge value={68} tone="highlight" label="Highlight" /><PieGauge value={100} tone="success" label="Success" /><PieGauge value={92} tone="critical" label="Critical" /></Row>
     </Stack>
   ),
   "polaris-icon": () => (
@@ -480,7 +481,9 @@ export const demos: Record<string, React.ComponentType> = {
       <Progress value={0} label="Nothing used yet" />
       <Progress value={42} label="Bandwidth used" />
       <Progress value={68} label="Import progress" showLabel />
-      <Progress value={100} label="Complete" showLabel />
+      <Progress value={68} tone="highlight" label="Highlight" showLabel />
+      <Progress value={100} tone="success" label="Complete" showLabel />
+      <Progress value={92} tone="critical" label="Over limit" showLabel />
     </Stack>
   ),
   "radio": () => (

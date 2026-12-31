@@ -86,6 +86,15 @@
   --color-border-critical-secondary: #f89996;
   --color-border-ai-secondary: #8c70f8;
   --color-border-control: #8a8a8a;
+  --color-bg-brand-accent: #101010;
+  --color-bg-success-accent: #8ae156;
+  --color-bg-critical-accent: #d82019;
+  --color-bg-caution-accent: #ffdd34;
+  --color-bg-highlight-accent: #195ae8;
+  --color-bg-ai-accent: #7854f6;
+  --color-bg-fill-tertiary: #dddddd;
+  --color-bg-fill-tertiary-hover: #d0d0d0;
+  --color-bg-fill-tertiary-active: #c0c0c0;
   --color-status-success: #1a9d4b;
   --color-status-warning: #f5a524;
   --color-status-critical: #e5484d;
@@ -177,6 +186,15 @@
   --color-dark-border-critical-secondary: #8a3a36;
   --color-dark-border-ai-secondary: #6a54c9;
   --color-dark-border-control: #8a8a8a;
+  --color-dark-bg-brand-accent: #f2f2f2;
+  --color-dark-bg-success-accent: #8ae156;
+  --color-dark-bg-critical-accent: #ff6a5e;
+  --color-dark-bg-caution-accent: #ffdd34;
+  --color-dark-bg-highlight-accent: #2b5fd9;
+  --color-dark-bg-ai-accent: #9b7df9;
+  --color-dark-bg-fill-tertiary: #4f4f4f;
+  --color-dark-bg-fill-tertiary-hover: #5c5c5c;
+  --color-dark-bg-fill-tertiary-active: #696969;
   --color-dark-status-success: #3fbf72;
   --color-dark-status-warning: #f5a524;
   --color-dark-status-critical: #ff6b70;
@@ -202,6 +220,7 @@
   --color-static-overlay: #000000b5;
   --color-static-brand-green: #1a9d4b;
   --color-static-badge-yellow: #ffd648;
+  --color-static-brand-yellow-content: #433200;
   --opacity-disabled: 0.5;
 }
 
@@ -290,6 +309,15 @@
   --color-border-critical-secondary: var(--color-dark-border-critical-secondary);
   --color-border-ai-secondary: var(--color-dark-border-ai-secondary);
   --color-border-control: var(--color-dark-border-control);
+  --color-bg-brand-accent: var(--color-dark-bg-brand-accent);
+  --color-bg-success-accent: var(--color-dark-bg-success-accent);
+  --color-bg-critical-accent: var(--color-dark-bg-critical-accent);
+  --color-bg-caution-accent: var(--color-dark-bg-caution-accent);
+  --color-bg-highlight-accent: var(--color-dark-bg-highlight-accent);
+  --color-bg-ai-accent: var(--color-dark-bg-ai-accent);
+  --color-bg-fill-tertiary: var(--color-dark-bg-fill-tertiary);
+  --color-bg-fill-tertiary-hover: var(--color-dark-bg-fill-tertiary-hover);
+  --color-bg-fill-tertiary-active: var(--color-dark-bg-fill-tertiary-active);
   --color-status-success: var(--color-dark-status-success);
   --color-status-warning: var(--color-dark-status-warning);
   --color-status-critical: var(--color-dark-status-critical);
@@ -406,6 +434,16 @@
   --ds-nav-foreground-quiet: var(--color-static-nav-foreground-quiet);
   --ds-brand-green: var(--color-static-brand-green);
   --ds-brand-yellow: var(--color-static-badge-yellow);
+  --ds-fill-brand-accent: var(--color-bg-brand-accent);
+  --ds-fill-success-accent: var(--color-bg-success-accent);
+  --ds-fill-critical-accent: var(--color-bg-critical-accent);
+  --ds-fill-caution-accent: var(--color-bg-caution-accent);
+  --ds-fill-highlight-accent: var(--color-bg-highlight-accent);
+  --ds-fill-ai-accent: var(--color-bg-ai-accent);
+  --ds-fill-tertiary: var(--color-bg-fill-tertiary);
+  --ds-fill-tertiary-hover: var(--color-bg-fill-tertiary-hover);
+  --ds-fill-tertiary-active: var(--color-bg-fill-tertiary-active);
+  --ds-content-on-brand-yellow: var(--color-static-brand-yellow-content);
   --ds-inverse-white: var(--color-static-white);
   --ds-inverse-black: var(--color-static-black);
 }
@@ -602,6 +640,16 @@
   --color-nav-foreground-quiet: var(--ds-nav-foreground-quiet);
   --color-brand-green: var(--ds-brand-green);
   --color-brand-yellow: var(--ds-brand-yellow);
+  --color-fill-brand-accent: var(--ds-fill-brand-accent);
+  --color-fill-success-accent: var(--ds-fill-success-accent);
+  --color-fill-critical-accent: var(--ds-fill-critical-accent);
+  --color-fill-caution-accent: var(--ds-fill-caution-accent);
+  --color-fill-highlight-accent: var(--ds-fill-highlight-accent);
+  --color-fill-ai-accent: var(--ds-fill-ai-accent);
+  --color-fill-tertiary: var(--ds-fill-tertiary);
+  --color-fill-tertiary-hover: var(--ds-fill-tertiary-hover);
+  --color-fill-tertiary-active: var(--ds-fill-tertiary-active);
+  --color-content-on-brand-yellow: var(--ds-content-on-brand-yellow);
   --color-inverse-white: var(--ds-inverse-white);
   --color-inverse-black: var(--ds-inverse-black);
   
