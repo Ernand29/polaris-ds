@@ -4,10 +4,10 @@ import { CircleAlert, CircleCheck, Info, TriangleAlert, X } from "lucide-react";
 import { cn } from "../lib/utils";
 
 const tones = {
-  info: { box: "bg-fill-info text-content-info", icon: Info },
-  success: { box: "bg-fill-success text-content-success", icon: CircleCheck },
-  warning: { box: "bg-fill-warning text-content-warning", icon: TriangleAlert },
-  critical: { box: "bg-fill-critical text-content-critical", icon: CircleAlert },
+  info: { box: "bg-surface-info text-content-info", icon: Info },
+  success: { box: "bg-surface-success text-content-success", icon: CircleCheck },
+  warning: { box: "bg-surface-caution text-content-caution", icon: TriangleAlert },
+  critical: { box: "bg-surface-critical text-content-critical", icon: CircleAlert },
 } as const;
 
 /** Full-width status message with tone icon and optional dismiss/action (trial, payouts, errors). */
@@ -30,7 +30,7 @@ export function Banner({
   if (!open) return null;
   const { box, icon: Icon } = tones[tone];
   return (
-    <div role="status" className={cn("flex items-start gap-2 rounded-md px-3.5 py-3", box, className)}>
+    <div role="status" className={cn("flex items-start gap-2.5 rounded-xl p-4", box, className)}>
       <Icon aria-hidden className="mt-0.5 size-4 shrink-0" />
       <div className="flex min-w-0 flex-1 flex-col gap-0.5">
         {title ? <span className="text-label-md font-semibold">{title}</span> : null}

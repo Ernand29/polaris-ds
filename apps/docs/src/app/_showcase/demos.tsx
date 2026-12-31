@@ -438,8 +438,12 @@ export const demos: Record<string, React.ComponentType> = {
   ),
   "note": () => (
     <Stack>
-      <Note>Customers see this price in IDR.</Note>
-      <Note>Orders over Rp 500,000 ship free within Indonesia.</Note>
+      <Note tone="info">Preview themes are created for every theme you upload that is not published.</Note>
+      <Note tone="success" label="Published:">Linen shirt is live on Online Store.</Note>
+      <Note tone="warning" size="small">This product uses a theme template that reaches end of life on April 30.</Note>
+      <Note tone="critical" action={<Button variant="secondary" size="sm">Upgrade</Button>}>You have used 100% of your Fast Data Transfer for this billing cycle.</Note>
+      <Note tone="info" size="large">Speed Insights is collecting data for the first 24 hours.</Note>
+      <Note tone="info" label="Note:" onDismiss={() => {}}>Analytics is disabled for this store.</Note>
     </Stack>
   ),
   "page-header": () => (
