@@ -10,6 +10,7 @@ import { roleHex, colorPrimitives, typography, radii, shadows, motion } from "@p
 import { PolarisIcon } from "@polaris-ds/ui/components/polaris-icon";
 import { ShopifyLogo } from "@polaris-ds/ui/components/shopify-logo";
 import { ShopifyWordmark } from "@polaris-ds/ui/components/shopify-wordmark";
+import { ColorContrast } from "./color-contrast";
 
 const lucideIcons: [string, React.ComponentType<{ className?: string }>][] = [
   ["home", Home], ["inbox", Inbox], ["tag", Tag], ["users", Users], ["gauge", Gauge], ["badge-percent", BadgePercent],
@@ -76,7 +77,8 @@ export function Foundations() {
   const statics = Object.entries(colorPrimitives.static as Record<string, string>).filter(([k]) => !/^avatar-/.test(k));
   return (
     <>
-      <Block id="color" eyebrow="Foundations" title="Color" note={`${roleEntries.length} semantic roles + ${Object.keys(primLight).length} light primitives with dark twins + ${statics.length} static brand/nav colours. Each tile shows light on the left, dark on the right. Edit DESIGN.md → bun run ds:theme.`}>
+      <Block id="color" eyebrow="Foundations" title="Color" note={`${roleEntries.length} semantic roles + ${Object.keys(primLight).length} light primitives with dark twins + ${statics.length} static brand/nav colours, generated from DESIGN.md. First how the roles read in use, then the full token reference.`}>
+        <ColorContrast />
         <div className="flex flex-col gap-3">
           <h3 className="text-heading-lg">Semantic roles <span className="text-body-md font-normal text-content-tertiary">— components use only these</span></h3>
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
