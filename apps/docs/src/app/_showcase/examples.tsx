@@ -32,7 +32,7 @@ type Prefs = {
 };
 
 const DEFAULTS: Prefs = { newOrder: true, refunds: true, lowStock: false, shipping: "all", digest: "daily", replyTo: "owner@example.com" };
-const STORAGE_KEY = "polaris-notification-settings";
+const STORAGE_KEY = "polaris-notification-settings-v2";
 const DIGEST_LABEL: Record<Prefs["digest"], string> = { realtime: "As they happen", daily: "Daily summary · 08:00", weekly: "Weekly summary · Monday" };
 
 /** Composite example: a working admin notification settings screen built only from package components. */
