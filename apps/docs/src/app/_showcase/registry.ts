@@ -87,13 +87,24 @@ export const componentRegistry = [
   "tooltip"
 ] as const;
 
-export type SectionId = "actions" | "forms" | "feedback" | "overlays" | "navigation" | "data";
+export type SectionId = "actions-inputs" | "selection-forms" | "feedback-status" | "banners-states" | "navigation-data" | "navigation-utilities" | "overlays" | "data-media" | "brand";
 
 export const sections: { id: SectionId; title: string; note: string; group: string; components: string[] }[] = [
-  { id: "actions", title: "Actions", note: "Pill buttons, split actions, copy and toggles.", group: "Actions", components: ["button", "split-button", "button-group", "load-more-button", "copy-button", "toggle"] },
-  { id: "forms", title: "Forms & inputs", note: "32px ringed fields, selects, selection controls and structured forms.", group: "Forms & inputs", components: ["input", "textarea", "select", "combobox", "multi-select", "search-input", "clearable-input", "checkbox", "radio", "switch", "slider", "choicebox", "label", "error-message", "fieldset", "address-input", "destructive-confirmation-input", "calendar"] },
-  { id: "feedback", title: "Feedback & status", note: "Status chips, banners, progress and empty states.", group: "Feedback & status", components: ["badge", "status-dot", "banner", "note", "callout-card", "feedback", "progress", "gauge", "pie-gauge", "skeleton", "spinner", "loading-dots", "toast", "toaster", "error-card", "empty-state", "page-header", "thumbnail"] },
-  { id: "overlays", title: "Overlays", note: "Menus, popovers, dialogs and side panels; all dismissible with Escape.", group: "Overlays", components: ["menu", "dots-menu", "context-menu", "popover", "tooltip", "modal", "destructive-action-modal", "sheet", "drawer", "command-menu"] },
-  { id: "navigation", title: "Navigation & layout", note: "Tabs, the dark admin sidebar, settings shell and layout primitives.", group: "Navigation & layout", components: ["tabs", "side-nav", "settings-layout", "breadcrumbs", "pagination", "collapse", "show-more", "scroller", "card", "grid-system", "separator", "filter-params", "keyboard-input", "theme-switcher", "theme-scope", "theme-script", "shopify-logo", "shopify-wordmark", "polaris-icon"] },
-  { id: "data", title: "Data, code & media", note: "Index tables, entities, code blocks and identifiers.", group: "Data, code & media", components: ["avatar", "avatar-group", "entity", "description", "table", "code", "code-block", "snippet", "terminal", "text-with-copy-button", "middle-truncate", "relative-time", "json-view", "file-tree"] },
+  { id: "actions-inputs", title: "Actions & inputs", note: "Buttons, copy actions and single-line entry.", group: "Components", components: ["button", "split-button", "button-group", "load-more-button", "copy-button", "toggle", "input", "textarea", "search-input", "clearable-input"] },
+  { id: "selection-forms", title: "Selection & forms", note: "Choices, pickers and structured form controls.", group: "Components", components: ["select", "combobox", "multi-select", "checkbox", "radio", "switch", "slider", "choicebox", "label", "error-message", "fieldset", "address-input", "destructive-confirmation-input", "calendar"] },
+  { id: "feedback-status", title: "Feedback & status", note: "Chips, progress and loaders.", group: "Components", components: ["badge", "status-dot", "feedback", "progress", "gauge", "pie-gauge", "skeleton", "spinner", "loading-dots", "thumbnail"] },
+  { id: "banners-states", title: "Banners & states", note: "Page-level messages and empty or error states.", group: "Components", components: ["banner", "note", "callout-card", "error-card", "empty-state", "toast", "toaster"] },
+  { id: "navigation-data", title: "Navigation & data rows", note: "Tabs, navigation and read-only rows.", group: "Components", components: ["tabs", "side-nav", "breadcrumbs", "pagination", "filter-params", "page-header", "entity", "description"] },
+  { id: "navigation-utilities", title: "Navigation & utilities", note: "Layout and chrome helpers.", group: "Components", components: ["keyboard-input", "collapse", "show-more", "scroller", "separator", "theme-switcher", "theme-scope", "theme-script", "card", "grid-system", "settings-layout"] },
+  { id: "overlays", title: "Overlays", note: "Menus, popovers, dialogs and side panels.", group: "Components", components: ["menu", "dots-menu", "context-menu", "popover", "tooltip", "modal", "destructive-action-modal", "sheet", "drawer", "command-menu"] },
+  { id: "data-media", title: "Data, code & media", note: "Tables, media and code surfaces.", group: "Components", components: ["avatar", "avatar-group", "table", "code", "code-block", "snippet", "terminal", "text-with-copy-button", "middle-truncate", "relative-time", "json-view", "file-tree"] },
+  { id: "brand", title: "Brand", note: "The Shopify bag glyph, lockup and wordmark.", group: "Components", components: ["shopify-logo", "shopify-wordmark", "polaris-icon"] },
 ];
+
+export const patternLinks = [
+  { href: "/patterns/home", label: "Home dashboard" },
+  { href: "/patterns/orders", label: "Orders" },
+  { href: "/patterns/products", label: "Products" },
+  { href: "/patterns/add-product", label: "Add product" },
+  { href: "/patterns/settings", label: "Settings" },
+] as const;

@@ -2,7 +2,8 @@ import { Badge } from "@polaris-ds/ui/components/badge";
 import { ShopifyLogo } from "@polaris-ds/ui/components/shopify-logo";
 import { ThemeSwitcher } from "@polaris-ds/ui/components/theme-switcher";
 import { Button } from "@polaris-ds/ui/components/button";
-import { componentRegistry, sections } from "./_showcase/registry";
+import { ArrowUpRight } from "lucide-react";
+import { componentRegistry, patternLinks, sections } from "./_showcase/registry";
 import { ShowcaseGrid } from "./_showcase/showcase-grid";
 import { Foundations } from "./_showcase/foundations";
 
@@ -11,7 +12,15 @@ const stats = [
   { value: 106, label: "Color roles" },
   { value: 15, label: "Type presets" },
   { value: 18, label: "Shadows" },
-  { value: 5, label: "Pattern screens" },
+  { value: patternLinks.length, label: "Pattern screens" },
+];
+
+const foundationLinks = [
+  { href: "#color", label: "Color" },
+  { href: "#typography", label: "Typography" },
+  { href: "#shape-depth", label: "Shape & depth" },
+  { href: "#motion", label: "Motion" },
+  { href: "#icons", label: "Icons" },
 ];
 
 export default function Home() {
@@ -32,13 +41,23 @@ export default function Home() {
       </header>
 
       <div className="mx-auto flex w-full max-w-360 gap-0">
-        <aside className="sticky top-14 hidden max-h-160 w-60 shrink-0 flex-col gap-1 overflow-auto border-r border-border-secondary px-3 py-5 lg:flex">
-          <a href="#top" className="rounded-sm px-2 py-1.5 text-label-md text-content-primary hover:bg-surface-hover">Overview</a>
-          <a href="#foundations" className="rounded-sm px-2 py-1.5 text-label-md text-content-secondary hover:bg-surface-hover">Foundations</a>
-          {sections.map((s) => (
-            <a key={s.id} href={`#${s.id}`} className="rounded-sm px-2 py-1.5 text-label-md text-content-secondary hover:bg-surface-hover">{s.title}</a>
+        <aside className="sticky top-14 hidden max-h-160 w-64 shrink-0 flex-col gap-0.5 overflow-auto border-r border-border-secondary px-3 py-5 lg:flex">
+          <span className="px-2 pb-1 text-body-sm font-medium text-content-tertiary">Foundations</span>
+          {foundationLinks.map((l) => (
+            <a key={l.href} href={l.href} className="rounded-sm px-2 py-1.5 text-label-md text-content-secondary hover:bg-surface-hover hover:text-content-primary">{l.label}</a>
           ))}
-          <div className="mt-4 border-t border-border-secondary pt-4 text-body-sm text-content-tertiary">Every component ships with a <span className="font-mono">.meta.ts</span>: when not to use it, what to use instead and a canonical example.</div>
+          <span className="mt-4 px-2 pb-1 text-body-sm font-medium text-content-tertiary">Components</span>
+          {sections.map((s) => (
+            <a key={s.id} href={`#${s.id}`} className="rounded-sm px-2 py-1.5 text-label-md text-content-secondary hover:bg-surface-hover hover:text-content-primary">{s.title}</a>
+          ))}
+          <span className="mt-4 px-2 pb-1 text-body-sm font-medium text-content-tertiary">Patterns</span>
+          {patternLinks.map((p) => (
+            <a key={p.href} href={p.href} className="flex items-center justify-between rounded-sm px-2 py-1.5 text-label-md text-content-secondary hover:bg-surface-hover hover:text-content-primary">
+              {p.label}
+              <ArrowUpRight className="size-3.5 text-content-tertiary" />
+            </a>
+          ))}
+          <div className="mt-4 border-t border-border-secondary px-2 pt-4 text-body-sm text-content-tertiary">Every component ships with a <span className="font-mono">.meta.ts</span>: when not to use it, what to use instead and a canonical example.</div>
         </aside>
 
         <main id="top" className="min-w-0 flex-1 bg-surface-card">
@@ -63,9 +82,9 @@ export default function Home() {
           <Foundations />
 
           {sections.map((s) => (
-            <section key={s.id} id={s.id} className="scroll-mt-16 border-t border-border-secondary px-6 py-12 md:px-10">
+            <section key={s.id} id={s.id} className="scroll-mt-14 border-t border-border-secondary px-6 py-12 md:px-10">
               <header className="mb-6 flex max-w-2xl flex-col gap-1.5">
-                <span className="font-mono text-mono-sm text-content-tertiary">{s.group}</span>
+                <span className="font-mono text-mono-sm text-content-tertiary">Components</span>
                 <h2 className="text-display-sm text-content-primary">{s.title}</h2>
                 <p className="text-body-md text-content-secondary">{s.note}</p>
               </header>
