@@ -20,7 +20,7 @@ A code implementation of the **Shopify Admin (Polaris)** design system, measured
 
 ## Screenshots
 
-The showcase renders every component in every state; foundations are shown in use (contrast matrix, measured typography, playable motion tiles, 117 icons). Pattern screens are built only from the package's components and color roles; the Home dashboard image is the manual 1:1 rebuild of the live Shopify admin home.
+The showcase renders every component in every state; foundations are shown in use (contrast matrix, measured typography, playable motion tiles, 117 icons). Pattern screens are built only from the package's components and color roles; the Home, Add product and Settings images are manual 1:1 rebuilds of the live Shopify admin screens.
 
 <table>
   <tr>
@@ -33,15 +33,17 @@ The showcase renders every component in every state; foundations are shown in us
   </tr>
   <tr>
     <td><img src=".github/assets/pattern-home.webp" alt="Home dashboard: manual 1:1 rebuild of the Shopify admin home — dark sidebar, trial lock bar, welcome heading, prompt composer and three setup cards"></td>
-    <td><img src=".github/assets/pattern-add-product.webp" alt="Add product pattern: media tile, title, rich text toolbar, options collapse, price field and right rail"></td>
+    <td><img src=".github/assets/pattern-add-product.webp" alt="Add product: manual 1:1 rebuild of the Shopify admin Add product page — media tiles, focused title input, rich text editor, collapsed options, price field and right rail"></td>
   </tr>
   <tr>
     <td align="center"><sub>Home dashboard — manual 1:1 rebuild</sub></td>
-    <td align="center"><sub>Pattern: add product</sub></td>
+    <td align="center"><sub>Add product — manual 1:1 rebuild</sub></td>
   </tr>
   <tr>
-    <td><img src=".github/assets/pattern-settings.webp" alt="Settings pattern: dark settings panel beside the store settings form with cards, inputs, selects and checkboxes"></td>
-    <td align="center"><sub>Pattern: settings — the other patterns are Orders and Products</sub></td>
+    <td width="50%"><img src=".github/assets/pattern-settings.webp" alt="Settings General: manual 1:1 rebuild of the Shopify admin settings page — settings sidebar and My Store general settings"></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><sub>Settings — manual 1:1 rebuild</sub></td>
   </tr>
 </table>
 
