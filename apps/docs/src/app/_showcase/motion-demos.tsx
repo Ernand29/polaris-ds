@@ -28,7 +28,9 @@ const recipes: [string, string, string][] = [
 
 function MotionTile({ tile }: { tile: Tile }) {
   const [playing, setPlaying] = React.useState(false);
+  const [travel, setTravel] = React.useState(112);
   const probe = React.useRef<HTMLDivElement>(null);
+  const track = React.useRef<HTMLDivElement>(null);
   const [measured, setMeasured] = React.useState("");
   React.useEffect(() => {
     const el = probe.current;
@@ -38,8 +40,12 @@ function MotionTile({ tile }: { tile: Tile }) {
   }, [tile.ease]);
   const play = () => {
     if (playing) return;
-    setPlaying(true);
     const el = probe.current;
+    const width = track.current?.clientWidth ?? 160;
+    const dot = el?.offsetWidth ?? 24;
+    // travel the whole track: from left 4px to 4px from the right edge
+    setTravel(Math.max(0, width - dot - 8));
+    setPlaying(true);
     const ms = el ? parseFloat(getComputedStyle(el).transitionDuration) * 1000 : 200;
     window.setTimeout(() => setPlaying(false), ms + 120);
   };
@@ -49,12 +55,12 @@ function MotionTile({ tile }: { tile: Tile }) {
         <span className="font-mono text-[11px] text-content-secondary">{tile.name}</span>
         <span className="font-mono text-[11px] text-content-tertiary">{measured || `--${tile.duration}`}</span>
       </div>
-      <div className="relative h-8 overflow-hidden rounded-md bg-surface-subtle">
+      <div ref={track} className="relative h-8 overflow-hidden rounded-md bg-surface-subtle">
         <div
           ref={probe}
           className="absolute left-1 top-1 size-6 rounded-full bg-accent"
           style={{
-            transform: playing ? "translateX(112px)" : "translateX(0px)",
+            transform: playing ? `translateX(${travel}px)` : "translateX(0px)",
             transitionProperty: "transform",
             transitionDuration: `var(--${tile.duration})`,
             transitionTimingFunction: `var(--${tile.ease})`,
