@@ -8,6 +8,7 @@ import { Input } from "@polaris-ds/ui/components/input";
 import { Button } from "@polaris-ds/ui/components/button";
 import { Banner } from "@polaris-ds/ui/components/banner";
 import { Separator } from "@polaris-ds/ui/components/separator";
+import { SectionShell } from "./section";
 
 const settingsNav = [
   { value: "general", label: "General", icon: <Bell /> },
@@ -72,16 +73,11 @@ export function NotificationSettingsExample() {
   );
 }
 
-/** Section wrapper (group label, 32px title, note) matching the component sections. */
+/** Section wrapper matching the component sections (group label, 32px title, 16px note). */
 export function ExamplesSection() {
   return (
-    <section id="example-notifications" className="scroll-mt-16 border-t border-border-secondary px-6 py-14 md:px-10">
-      <header className="mb-6 flex max-w-2xl flex-col gap-2">
-        <p className="text-body-md text-content-tertiary">Examples</p>
-        <h2 className="text-[32px] font-semibold leading-[40px] tracking-[-1.28px] text-content-primary">Notification settings</h2>
-        <p className="text-body-lg leading-[26px] text-content-secondary">One real screen built only from the system — the admin equivalent of geist’s “together” example.</p>
-      </header>
+    <SectionShell id="example-notifications" group="Examples" title="Notification settings" note="One real screen built only from the system.">
       <NotificationSettingsExample />
-    </section>
+    </SectionShell>
   );
 }

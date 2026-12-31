@@ -1,8 +1,7 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import { Badge } from "@polaris-ds/ui/components/badge";
-import { ShopifyLogo } from "@polaris-ds/ui/components/shopify-logo";
+import { PolarisIcon } from "@polaris-ds/ui/components/polaris-icon";
 import { ThemeSwitcher } from "@polaris-ds/ui/components/theme-switcher";
-import { buttonVariants } from "@polaris-ds/ui/lib/button-variants";
 import { exampleLinks, foundationLinks, patternLinks, sections } from "./_showcase/registry";
 import { ShowcaseSection } from "./_showcase/showcase-grid";
 import { Foundations } from "./_showcase/foundations";
@@ -15,24 +14,26 @@ function NavLabel({ children }: { children: React.ReactNode }) {
 
 export default function Home() {
   return (
-    <div className="min-h-screen bg-surface-subtle text-content-primary">
-      <header className="sticky top-0 z-40 border-b border-border-secondary bg-surface-card">
-        <div className="mx-auto flex h-14 w-full max-w-360 items-center justify-between gap-4 px-5">
-          <a href="#top" className="flex items-center gap-2.5">
-            <ShopifyLogo label="Polaris Admin" size={22} />
+    <div className="flex min-h-screen w-full flex-col bg-surface-page text-content-primary">
+      <header className="sticky top-0 z-40 border-b border-border bg-surface-page">
+        <div className="mx-auto flex h-14 w-full max-w-360 items-center justify-between gap-4 px-4 md:px-6">
+          <a href="#top" className="flex items-center gap-3 rounded-sm outline-none focus-visible:shadow-item-focus">
+            <PolarisIcon size={20} label="Shopify" />
+            <span className="text-heading-lg text-content-primary">Polaris Admin</span>
             <Badge tone="neutral" className="hidden sm:inline-flex">Design System</Badge>
           </a>
           <div className="flex items-center gap-2">
-            <a href="/patterns/home" className={buttonVariants({ variant: "secondary", size: "sm" })}>Patterns</a>
-            <a href="https://github.com/Ernand29/polaris-ds" target="_blank" rel="noreferrer" className={buttonVariants({ variant: "secondary", size: "sm" })}>GitHub</a>
+            <a href="https://github.com/Ernand29/polaris-ds" target="_blank" rel="noreferrer" aria-label="View on GitHub" className="inline-flex size-8 items-center justify-center rounded-full bg-surface-card text-icon shadow-bevel outline-none transition-colors hover:bg-surface-hover focus-visible:shadow-input-focus">
+              <Github className="size-4" />
+            </a>
             <ThemeSwitcher />
           </div>
         </div>
       </header>
 
       <div className="mx-auto flex w-full max-w-360 flex-1">
-        <aside className="sticky top-0 -mt-14 hidden h-dvh w-64 shrink-0 overflow-y-auto border-r border-border-secondary pt-14 lg:block">
-          <div className="flex flex-col gap-6 px-4 pb-24 pt-8">
+        <aside className="sticky top-0 -mt-14 hidden h-dvh w-64 shrink-0 overflow-y-auto border-r border-border pt-14 lg:block">
+          <div className="flex flex-col gap-6 px-4 py-8">
             <nav aria-label="Foundations" className="flex flex-col gap-0.5">
               <NavLabel>Foundations</NavLabel>
               {foundationLinks.map((l) => (
@@ -64,12 +65,15 @@ export default function Home() {
           </div>
         </aside>
 
-        <main id="top" className="min-w-0 flex-1 bg-surface-card">
+        <main id="top" className="@container flex min-w-0 flex-1 flex-col">
           <Hero />
           <Foundations />
           {sections.map((s) => <ShowcaseSection key={s.id} section={s} />)}
           <ExamplesSection />
-          <footer className="border-t border-border-secondary px-6 py-8 text-body-sm text-content-tertiary md:px-10">Polaris Admin design system · unofficial · built with Next.js 16, Tailwind v4 and React 19.</footer>
+          <footer className="flex flex-col gap-2 border-t border-border px-6 py-10 text-body-sm text-content-secondary md:flex-row md:justify-between md:px-10">
+            <p className="max-w-2xl">Unofficial. Not affiliated with or endorsed by Shopify. Shopify, Polaris and the Shopify logo are trademarks of Shopify Inc.</p>
+            <p className="shrink-0">Layout after <a href="https://github.com/julianromli/geist-ds" className="text-content-link hover:underline">geist-ds</a> · tokens measured from the live admin</p>
+          </footer>
         </main>
       </div>
     </div>

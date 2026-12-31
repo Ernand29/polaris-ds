@@ -9,6 +9,7 @@ import { ColorContrast } from "./color-contrast";
 import { TypographySpecimen } from "./typography-specimen";
 import { MotionDemos } from "./motion-demos";
 import { lucideIcons, iconCount } from "./icons";
+import { SectionShell } from "./section";
 
 const shadowClass: Record<string, string> = {
   bevel: "shadow-bevel", "100": "shadow-100", "200": "shadow-200", "300": "shadow-300", "600": "shadow-600",
@@ -25,19 +26,6 @@ const nestedSurfaces = [
   { role: "surface-subtle", cls: "bg-surface-subtle", label: "surface-subtle" },
   { role: "surface-sunken", cls: "bg-surface-sunken", label: "surface-sunken" },
 ];
-
-function Block({ id, eyebrow, title, note, children }: { id: string; eyebrow: string; title: string; note?: string; children: React.ReactNode }) {
-  return (
-    <section id={id} className="flex scroll-mt-16 flex-col gap-6 border-t border-border-secondary px-6 py-12 md:px-10">
-      <header className="flex max-w-2xl flex-col gap-1.5">
-        <span className="font-mono text-mono-sm text-content-tertiary">{eyebrow}</span>
-        <h2 className="text-display-sm text-content-primary">{title}</h2>
-        {note ? <p className="text-body-md text-content-secondary">{note}</p> : null}
-      </header>
-      {children}
-    </section>
-  );
-}
 
 function ColorTile({ name, light, dark }: { name: string; light: string; dark: string }) {
   return (
@@ -61,9 +49,9 @@ export function Foundations() {
   const statics = Object.entries(colorPrimitives.static as Record<string, string>).filter(([k]) => !/^avatar-/.test(k));
   return (
     <>
-      <Block
+      <SectionShell
         id="color"
-        eyebrow="Foundations"
+        group="Foundations"
         title="Color"
         note="Each text role as a sentence on every surface it sits on, with the measured contrast. ✕ marks anything under 4.5:1. Below: the nested surfaces, then the full token reference generated from DESIGN.md."
       >
@@ -112,13 +100,13 @@ export function Foundations() {
             </div>
           </div>
         </div>
-      </Block>
+      </SectionShell>
 
-      <Block id="typography" eyebrow="Foundations" title="Typography" note="One row per preset, with the typeface, size/line height, weight and tracking read from the rendered text. Inter stack, base 13/20; utilities: text-<preset>.">
+      <SectionShell id="typography" group="Foundations" title="Typography" note="One row per preset, with the typeface, size/line height, weight and tracking read from the rendered text. Inter stack, base 13/20; utilities: text-<preset>.">
         <TypographySpecimen />
-      </Block>
+      </SectionShell>
 
-      <Block id="shape-depth" eyebrow="Foundations" title="Shape & depth" note="Radii on same-size boxes, nested the way the product nests them (input + button in a card), then every shadow on the page surface plus the control heights.">
+      <SectionShell id="shape-depth" group="Foundations" title="Shape & depth" note="Radii on same-size boxes, nested the way the product nests them (input + button in a card), then every shadow on the page surface plus the control heights.">
         <div className="flex flex-col gap-3">
           <h3 className="text-heading-lg text-content-primary">Radii</h3>
           <div className="flex flex-wrap gap-3">
@@ -159,13 +147,13 @@ export function Foundations() {
             ))}
           </div>
         </div>
-      </Block>
+      </SectionShell>
 
-      <Block id="motion" eyebrow="Foundations" title="Motion" note="One tile per semantic motion token, paired with the easing its intent uses. Press Play; nothing loops. Every value is read from the rendered element, and prefers-reduced-motion zeroes all durations.">
+      <SectionShell id="motion" group="Foundations" title="Motion" note="One tile per semantic motion token, paired with the easing its intent uses. Press Play; nothing loops. Every value is read from the rendered element, and prefers-reduced-motion zeroes all durations.">
         <MotionDemos />
-      </Block>
+      </SectionShell>
 
-      <Block id="icons" eyebrow="Foundations" title="Icons" note={`${iconCount} icons at 16px — ${lucideIcons.length} lucide-react UI icons with currentColor plus ${iconCount - lucideIcons.length} brand marks (PolarisIcon, ShopifyLogo, ShopifyWordmark).`}>
+      <SectionShell id="icons" group="Foundations" title="Icons" note={`${iconCount} icons at 16px — ${lucideIcons.length} lucide-react UI icons with currentColor plus ${iconCount - lucideIcons.length} brand marks (PolarisIcon, ShopifyLogo, ShopifyWordmark).`}>
         <div className="flex flex-wrap items-center gap-6">
           <div className="flex items-center gap-3 rounded-lg bg-nav-surface px-4 py-3"><PolarisIcon size={28} label="Shopify" /><span className="text-label-md text-white">PolarisIcon</span></div>
           <div className="flex items-center gap-3 rounded-lg border border-border-secondary px-4 py-3"><ShopifyLogo /><span className="font-mono text-mono-sm text-content-tertiary">ShopifyLogo</span></div>
@@ -179,7 +167,7 @@ export function Foundations() {
             </div>
           ))}
         </div>
-      </Block>
+      </SectionShell>
     </>
   );
 }
