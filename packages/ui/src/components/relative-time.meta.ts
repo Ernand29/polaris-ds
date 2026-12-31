@@ -10,5 +10,5 @@ export const relativetimeMeta = {
     },
   ],
   aliases: ["ago", "timestamp"],
-  example: "<RelativeTime date={new Date(Date.now() - 5 * 60000)} />",
+  example: "<RelativeTime date=\"2026-12-31T16:25:00Z\" now=\"2026-12-31T16:30:00Z\" />",
 } satisfies ComponentMeta;

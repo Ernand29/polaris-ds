@@ -196,7 +196,7 @@ export const demos: Record<string, React.ComponentType> = {
   "popover": () => <Popover trigger={<Button>Columns</Button>} title="Visible columns" actions={[{ label: "Apply" }]}>Choose which columns appear in the table.</Popover>,
   "progress": () => <div className="w-64"><Progress value={65} showLabel label="Import progress" /></div>,
   "radio": () => <RadioGroup name="processing" legend="Order processing" options={[{ value: "paid", label: "After an order has been paid" }, { value: "fulfilled", label: "After an order has been fulfilled and paid" }, { value: "never", label: "Never", disabled: true }]} />,
-  "relative-time": () => <RelativeTime date={new Date(Date.now() - 5 * 60000)} />,
+  "relative-time": () => <RelativeTime date="2026-12-31T16:25:00Z" now="2026-12-31T16:30:00Z" />,
   "scroller": () => <Scroller className="w-64"><div className="flex flex-col">{[1, 2, 3, 4, 5, 6].map((n) => <div key={n} className="border-b border-border-secondary px-3 py-2 text-body-md last:border-b-0">Order #{1000 + n}</div>)}</div></Scroller>,
   "search-input": () => <SearchInput placeholder="Search and filter results" shortcut="Ctrl K" />,
   "select": () => <div className="w-64"><Select label="Unit system" defaultValue="metric" options={[{ value: "metric", label: "Metric system" }, { value: "imperial", label: "Imperial system" }]} /></div>,

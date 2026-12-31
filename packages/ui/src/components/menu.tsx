@@ -19,7 +19,7 @@ export function ActionMenu({
 }) {
   return (
     <Menu.Root>
-      <Menu.Trigger render={<span className="inline-flex" />}>{trigger}</Menu.Trigger>
+      <Menu.Trigger render={(React.isValidElement(trigger) ? trigger : <button type="button">{trigger}</button>) as React.ReactElement<Record<string, unknown>>} />
       <Menu.Portal>
         <Menu.Positioner align={align} sideOffset={6}>
           <Menu.Popup data-motion="popup" className={cn("z-50 min-w-44 rounded-lg bg-surface-card p-1 shadow-popover outline-none", className)}>

@@ -23,7 +23,7 @@ export function Popover({
 }) {
   return (
     <BasePopover.Root>
-      <BasePopover.Trigger render={<span className="inline-flex" />}>{trigger}</BasePopover.Trigger>
+      <BasePopover.Trigger render={(React.isValidElement(trigger) ? trigger : <button type="button">{trigger}</button>) as React.ReactElement<Record<string, unknown>>} />
       <BasePopover.Portal>
         <BasePopover.Positioner side={side} sideOffset={8}>
           <BasePopover.Popup data-motion="popup" className={cn("z-50 w-72 rounded-lg bg-surface-card p-4 shadow-popover outline-none", className)}>
