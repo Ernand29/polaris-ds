@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   agentRules: false,
+  devIndicators: false,
   experimental: { agentUpgrade: false },
   transpilePackages: ["@polaris-ds/ui"],
   turbopack: {

@@ -1,7 +1,7 @@
 import { Badge } from "@polaris-ds/ui/components/badge";
 import { ShopifyLogo } from "@polaris-ds/ui/components/shopify-logo";
 import { ThemeSwitcher } from "@polaris-ds/ui/components/theme-switcher";
-import { Button } from "@polaris-ds/ui/components/button";
+import { buttonVariants } from "@polaris-ds/ui/lib/button-variants";
 import { ArrowUpRight } from "lucide-react";
 import { componentRegistry, patternLinks, sections } from "./_showcase/registry";
 import { ShowcaseGrid } from "./_showcase/showcase-grid";
@@ -33,8 +33,8 @@ export default function Home() {
             <Badge tone="neutral" className="hidden sm:inline-flex">Design System</Badge>
           </a>
           <div className="flex items-center gap-2">
-            <a href="/patterns/home"><Button variant="secondary" size="sm">Patterns</Button></a>
-            <a href="https://github.com/Ernand29/polaris-ds" target="_blank" rel="noreferrer"><Button variant="secondary" size="sm">GitHub</Button></a>
+            <a href="/patterns/home" className={buttonVariants({ variant: "secondary", size: "sm" })}>Patterns</a>
+            <a href="https://github.com/Ernand29/polaris-ds" target="_blank" rel="noreferrer" className={buttonVariants({ variant: "secondary", size: "sm" })}>GitHub</a>
             <ThemeSwitcher />
           </div>
         </div>
@@ -66,8 +66,8 @@ export default function Home() {
             <h1 className="max-w-2xl text-display-lg text-content-primary">Polaris Admin design system</h1>
             <p className="max-w-2xl text-body-lg text-content-secondary">Tokens, components and motion taken from the live Shopify admin. Unofficial — not affiliated with or endorsed by Shopify. Components use only semantic roles; screens may pass layout classes and nothing else.</p>
             <div className="mt-2 flex flex-wrap gap-2">
-              <a href="/patterns/home"><Button variant="primary">Open patterns</Button></a>
-              <a href="/patterns/add-product"><Button variant="secondary">Add product screen</Button></a>
+              <a href="/patterns/home" className={buttonVariants({ variant: "primary" })}>Open patterns</a>
+              <a href="/patterns/add-product" className={buttonVariants({ variant: "secondary" })}>Add product screen</a>
             </div>
             <div className="mt-4 flex flex-wrap gap-3">
               {stats.map((s) => (
