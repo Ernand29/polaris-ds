@@ -1,0 +1,20 @@
+/* Motion recipes. Every value reads --motion-* tokens, which reduced-motion zeroes. */
+@keyframes polaris-spin { to { transform: rotate(360deg); } }
+@keyframes polaris-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes polaris-pop-in { from { opacity: 0; transform: scale(.97) translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes polaris-slide-in { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
+@keyframes polaris-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+
+[data-motion="press"] { transition: transform var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease), box-shadow var(--motion-fast) var(--motion-ease); }
+[data-motion="press"]:active:not(:disabled):not([data-disabled]) { transform: scale(.97); }
+[data-motion="field"] { transition: box-shadow var(--motion-fast) var(--motion-ease), background-color var(--motion-fast) var(--motion-ease); }
+[data-motion="popup"] { animation: polaris-pop-in var(--motion-enter) var(--motion-ease-emphasized); }
+[data-motion="backdrop"] { animation: polaris-fade-in var(--motion-enter) var(--motion-ease); }
+[data-motion="drawer"] { animation: polaris-slide-in var(--motion-enter) var(--motion-ease-out); }
+[data-motion="spinner"] { animation: polaris-spin 700ms linear infinite; }
+[data-motion="shimmer"] { background-size: 200% 100%; animation: polaris-shimmer 1.6s linear infinite; }
+[data-motion="switch-thumb"] { transition: transform var(--motion-fast) var(--motion-ease); }
+[data-motion="checkbox-mark"] { transition: opacity var(--motion-fast) var(--motion-ease), transform var(--motion-fast) var(--motion-ease); }
+@media (prefers-reduced-motion: reduce) {
+  [data-motion] { animation: none !important; transition: none !important; }
+}

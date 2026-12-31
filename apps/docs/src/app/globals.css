@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "@polaris-ds/ui/styles.css";
+
+@layer base {
+  body {
+    @apply bg-surface-subtle font-sans text-content-primary antialiased;
+  }
+}

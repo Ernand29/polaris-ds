@@ -1,0 +1,7 @@
+/* @polaris-ds/ui stylesheet. Import once, after `@import "tailwindcss"`, in the app's global CSS. */
+@import "./theme.generated.css";
+@import "../components/motion/motion.css";
+
+/* Tailwind skips node_modules, where the app sees this package: scan its class strings. */
+@source "../components";
+@source "../lib";

@@ -1,0 +1,26 @@
+{
+  "name": "polaris-ds",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "cd apps/docs && bun run dev",
+    "build": "cd apps/docs && bun run build",
+    "typecheck": "bun x tsc -p packages/ui --noEmit && cd apps/docs && bun x next typegen && bun x tsc --noEmit",
+    "lint": "eslint",
+    "ds:theme": "bun packages/ui/scripts/ds-theme.ts",
+    "ds:validate": "bun packages/ui/scripts/ds-validate.ts",
+    "ds:ci": "bun packages/ui/scripts/ds-validate.ts --ci"
+  },
+  "devDependencies": {
+    "@shadcn/lint": "0.2.5",
+    "@types/bun": "^1.5.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.3",
+    "typescript": "^5"
+  },
+  "packageManager": "bun@1.4.4"
+}
