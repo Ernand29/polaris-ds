@@ -77,28 +77,18 @@ const statusPairs = [
   { surface: "surface-ai", bg: "bg-surface-ai", text: "content-ai", fg: "text-content-ai" },
 ] as const;
 
-function subscribe(cb: () => void) {
-  window.addEventListener("polaris-theme-change", cb);
-  return () => window.removeEventListener("polaris-theme-change", cb);
-}
-const getDark = () => document.documentElement.classList.contains("dark");
-
-function useDarkMode() {
-  return React.useSyncExternalStore(subscribe, getDark, () => false);
-}
-
-function ratioFor(textRole: string, surfaceRole: string, dark: boolean) {
-  const t = parseHex(roleHex[textRole]?.[dark ? "dark" : "light"] ?? "#000");
-  const s = parseHex(roleHex[surfaceRole]?.[dark ? "dark" : "light"] ?? "#fff");
-  const page = parseHex(roleHex["surface-page"]?.[dark ? "dark" : "light"] ?? (dark ? "#1a1a1a" : "#ffffff"))!;
+function ratioFor(textRole: string, surfaceRole: string) {
+  const t = parseHex(roleHex[textRole] ?? "#000");
+  const s = parseHex(roleHex[surfaceRole] ?? "#fff");
+  const page = parseHex(roleHex["surface-page"] ?? "#ffffff")!;
   if (!t || !s) return null;
   const bgSolid = over(s, page);
   const fgSolid = over(t, bgSolid);
   return ratio(fgSolid, bgSolid);
 }
 
-function Row({ textRole, surfaceRole, bgCls, fgCls, dark }: { textRole: string; surfaceRole: string; bgCls: string; fgCls: string; dark: boolean }) {
-  const r = ratioFor(textRole, surfaceRole, dark);
+function Row({ textRole, surfaceRole, bgCls, fgCls }: { textRole: string; surfaceRole: string; bgCls: string; fgCls: string }) {
+  const r = ratioFor(textRole, surfaceRole);
   const fails = r !== null && r < 4.5;
   return (
     <div className="flex flex-col gap-1.5">
@@ -115,37 +105,36 @@ function Row({ textRole, surfaceRole, bgCls, fgCls, dark }: { textRole: string; 
 
 /**
  * Geist-style "color in use": every text role as a sentence on the surfaces it sits on, with
- * measured WCAG contrast for the active theme. ✕ marks anything under 4.5:1.
+ * measured WCAG contrast in the single light theme. ✕ marks anything under 4.5:1.
  */
 export function ColorContrast() {
-  const dark = useDarkMode();
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-1">
         <h3 className="text-heading-lg text-content-primary">Color in use</h3>
         <p className="max-w-2xl text-body-md text-content-secondary">
-          Each text role as a sentence on every surface it sits on, with the measured contrast in the active theme ({dark ? "dark" : "light"}). ✕ marks anything under 4.5:1 (WCAG AA body text — content-disabled is intentionally low and stays low-contrast by design).
+          Each text role as a sentence on every surface it sits on, with the measured contrast in the light theme. ✕ marks anything under 4.5:1 (WCAG AA body text — content-disabled is intentionally low and stays low-contrast by design).
         </p>
       </div>
 
       <div className="flex flex-col gap-4">
         <span className="font-mono text-mono-sm text-content-tertiary">Neutral text on surfaces</span>
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-          {surfaces.flatMap((s) => texts.map((t) => <Row key={`${t.key}-${s.key}`} textRole={t.key} surfaceRole={s.key} bgCls={s.cls} fgCls={t.cls} dark={dark} />))}
+          {surfaces.flatMap((s) => texts.map((t) => <Row key={`${t.key}-${s.key}`} textRole={t.key} surfaceRole={s.key} bgCls={s.cls} fgCls={t.cls} />))}
         </div>
       </div>
 
       <div className="flex flex-col gap-4">
         <span className="font-mono text-mono-sm text-content-tertiary">Inverse text & on-accent</span>
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-          {inversePairs.map((p) => <Row key={`${p.text}-${p.surface}`} textRole={p.text} surfaceRole={p.surface} bgCls={p.bg} fgCls={p.fg} dark={dark} />)}
+          {inversePairs.map((p) => <Row key={`${p.text}-${p.surface}`} textRole={p.text} surfaceRole={p.surface} bgCls={p.bg} fgCls={p.fg} />)}
         </div>
       </div>
 
       <div className="flex flex-col gap-4">
         <span className="font-mono text-mono-sm text-content-tertiary">Status text on status fills</span>
         <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
-          {statusPairs.map((p) => <Row key={`${p.text}-${p.surface}`} textRole={p.text} surfaceRole={p.surface} bgCls={p.bg} fgCls={p.fg} dark={dark} />)}
+          {statusPairs.map((p) => <Row key={`${p.text}-${p.surface}`} textRole={p.text} surfaceRole={p.surface} bgCls={p.bg} fgCls={p.fg} />)}
         </div>
       </div>
     </div>

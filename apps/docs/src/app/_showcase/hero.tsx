@@ -48,7 +48,7 @@ export function Hero() {
           Polaris Admin Design System
         </h1>
         <p className="text-pretty text-[20px] leading-[36px] text-content-secondary">
-          Tokens, components and motion for building interfaces that look and behave like Shopify Admin. Everything on this page is the real component, in every state, in light and dark.
+          Tokens, components and motion for building interfaces that look and behave like Shopify Admin. Everything on this page is the real component, in every state, in the single light theme Shopify Admin uses.
         </p>
         <div className="flex flex-wrap gap-3">
           <a href="#actions-inputs" className="inline-flex h-9 items-center justify-center rounded-[6px] bg-accent px-3 text-[14px] font-medium text-content-on-accent transition-colors hover:bg-accent-hover">

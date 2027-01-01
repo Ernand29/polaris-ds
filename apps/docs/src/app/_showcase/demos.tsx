@@ -82,7 +82,6 @@ import { TextWithCopyButton } from "@polaris-ds/ui/components/text-with-copy-but
 import { Textarea } from "@polaris-ds/ui/components/textarea";
 import { ThemeScope } from "@polaris-ds/ui/components/theme-scope";
 import { ThemeScript } from "@polaris-ds/ui/components/theme-script";
-import { ThemeSwitcher } from "@polaris-ds/ui/components/theme-switcher";
 import { Thumbnail } from "@polaris-ds/ui/components/thumbnail";
 import { toast } from "@polaris-ds/ui/components/toast";
 import { Toaster } from "@polaris-ds/ui/components/toaster";
@@ -620,7 +619,7 @@ export const demos: Record<string, React.ComponentType> = {
   "terminal": () => (
     <Stack>
       <Terminal lines={[{ prompt: "$", text: "bun run dev" }, { text: "ready — http://localhost:3000" }]} />
-      <Terminal title="ds:validate" lines={[{ prompt: "$", text: "bun run ds:validate" }, { text: "✔ theme in sync · 85 components" }]} />
+      <Terminal title="ds:validate" lines={[{ prompt: "$", text: "bun run ds:validate" }, { text: "✔ theme in sync · 84 components" }]} />
     </Stack>
   ),
   "text-with-copy-button": () => (
@@ -639,18 +638,12 @@ export const demos: Record<string, React.ComponentType> = {
   ),
   "theme-scope": () => (
     <Stack>
-      <ThemeScope mode="light" className="rounded-md border border-border-secondary p-3 text-body-md">Light scope: buttons and text use light tokens.</ThemeScope>
-      <ThemeScope mode="dark" className="rounded-md p-3 text-body-md">Dark scope: buttons and text flip tokens.</ThemeScope>
+      <ThemeScope className="rounded-md border border-border-secondary p-3 text-body-md">Light scope: buttons and text use the light tokens.</ThemeScope>
     </Stack>
   ),
   "theme-script": () => (
     <Stack>
-      <p className="text-body-md text-content-secondary">Rendered once in <Code>&lt;head&gt;</Code> — applies the saved theme (light / dark / system) before paint.</p>
-    </Stack>
-  ),
-  "theme-switcher": () => (
-    <Stack>
-      <Row><ThemeSwitcher /><ThemeSwitcher size="sm" /><span className="text-body-sm text-content-tertiary">md · sm</span></Row>
+      <p className="text-body-md text-content-secondary">Rendered once in <Code>&lt;head&gt;</Code> — enforces the single light theme before paint. Shopify Admin has no dark mode.</p>
     </Stack>
   ),
   "thumbnail": () => (

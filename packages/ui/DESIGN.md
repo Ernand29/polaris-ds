@@ -8,8 +8,7 @@ description: >-
   `bun run ds:theme` to regenerate the theme.
 
 colors:
-  # Light-mode primitives. Emitted as --color-<name>; under .dark each one
-  # points at its scale-dark twin.
+  # Light-mode primitives. Shopify Admin has one light theme; emitted as --color-<name>.
   scale:
     bg: "#ffffff"
     bg-surface: "#ffffff"
@@ -108,106 +107,7 @@ colors:
     status-critical: "#e5484d"
     status-lime: "#7e9112"
     bg-ai: "#ede6fe"
-  # Dark-mode twins. Emitted as --color-dark-<name>.
-  scale-dark:
-    bg: "#1a1a1a"
-    bg-surface: "#303030"
-    bg-surface-secondary: "#262626"
-    bg-surface-tertiary: "#1f1f1f"
-    bg-surface-hover: "#3a3a3a"
-    bg-surface-active: "#404040"
-    bg-surface-selected: "#404040"
-    bg-surface-disabled: "#ffffff0d"
-    bg-surface-inverse: "#f2f2f2"
-    bg-surface-critical: "#4a1a19"
-    bg-surface-critical-hover: "#5c211f"
-    bg-surface-success: "#1d3a12"
-    bg-surface-warning: "#452a0d"
-    bg-surface-info: "#103a45"
-    bg-surface-caution: "#3d320f"
-    bg-fill: "#3a3a3a"
-    bg-fill-hover: "#444444"
-    bg-fill-active: "#4f4f4f"
-    bg-fill-secondary: "#404040"
-    bg-fill-secondary-hover: "#4a4a4a"
-    bg-fill-disabled: "#ffffff0d"
-    bg-fill-inverse: "#f2f2f2"
-    bg-fill-inverse-hover: "#d6d6d6"
-    bg-fill-critical: "#5a211f"
-    bg-fill-critical-secondary: "#6e2725"
-    bg-fill-success: "#22421a"
-    bg-fill-warning: "#4d3110"
-    bg-fill-info: "#123f4b"
-    bg-fill-caution: "#443812"
-    bg-fill-transparent: "#ffffff14"
-    bg-accent: "#f2f2f2"
-    bg-accent-hover: "#ffffff"
-    bg-accent-active: "#dddddd"
-    bg-highlight: "#2b5fd9"
-    text: "#f3f3f3"
-    text-secondary: "#c8c8c8"
-    text-tertiary: "#ababab"
-    text-disabled: "#7a7a7a"
-    text-inverse: "#101010"
-    text-inverse-secondary: "#7a7a7a"
-    text-link: "#8ab4ff"
-    text-link-hover: "#a6c8ff"
-    text-link-active: "#bfd7ff"
-    text-critical: "#ffd0cc"
-    text-critical-secondary: "#f0a09b"
-    text-success: "#c8f0b0"
-    text-success-secondary: "#a0d382"
-    text-warning: "#ffd9b0"
-    text-warning-secondary: "#e8b37a"
-    text-info: "#b6e9f5"
-    text-info-secondary: "#86cfe0"
-    text-caution: "#ffefb0"
-    text-caution-secondary: "#e0c777"
-    text-on-accent: "#101010"
-    text-brand: "#f3f3f3"
-    text-brand-on-accent: "#101010"
-    text-ai: "#e5d8ff"
-    text-highlight: "#cfe0ff"
-    icon: "#f3f3f3"
-    icon-secondary: "#c8c8c8"
-    icon-tertiary: "#ababab"
-    icon-disabled: "#7a7a7a"
-    icon-hover: "#ffffff"
-    icon-secondary-hover: "#dddddd"
-    icon-critical: "#ffb4b0"
-    icon-success: "#b5e89c"
-    icon-warning: "#ffc58e"
-    icon-info: "#9adcec"
-    icon-brand: "#f3f3f3"
-    icon-ai: "#d9c4ff"
-    icon-inverse: "#101010"
-    border: "#4a4a4a"
-    border-secondary: "#3a3a3a"
-    border-tertiary: "#696969"
-    border-hover: "#5c5c5c"
-    border-disabled: "#2e2e2e"
-    border-focus: "#7aa7ff"
-    border-highlight: "#7aa7ff"
-    border-inverse: "#8a8a8a"
-    border-info: "#3d7d8c"
-    border-critical-secondary: "#8a3a36"
-    border-ai-secondary: "#6a54c9"
-  # Same value in both modes. Emitted as --color-static-<name>.
-    border-control: "#8a8a8a"
-    bg-brand-accent: "#f2f2f2"
-    bg-success-accent: "#8ae156"
-    bg-critical-accent: "#ff6a5e"
-    bg-caution-accent: "#ffdd34"
-    bg-highlight-accent: "#2b5fd9"
-    bg-ai-accent: "#9b7df9"
-    bg-fill-tertiary: "#4f4f4f"
-    bg-fill-tertiary-hover: "#5c5c5c"
-    bg-fill-tertiary-active: "#696969"
-    status-success: "#3fbf72"
-    status-warning: "#f5a524"
-    status-critical: "#ff6b70"
-    status-lime: "#b3c21d"
-    bg-ai: "#2a1f4a"
+  # Static brand, nav and avatar colours. Emitted as --color-static-<name>.
   static:
     white: "#ffffff"
     black: "#000000"
@@ -403,27 +303,27 @@ layout:
   container-page: 1400px
   opacity-disabled: 0.5
 
-# Shadows, per mode. Utilities: shadow-<name>.
+# Shadows. Utilities: shadow-<name>.
 elevation:
   shadow:
-    bevel: { light: "0.0625rem 0 0 0 #00000021 inset, -0.0625rem 0 0 0 #00000021 inset, 0 -0.0625rem 0 0 #0000002b inset, 0 0.0625rem 0 0 #cccccc80 inset", dark: "0 0 0 1px #ffffff14 inset, 0 1px 0 0 #ffffff1a inset" }
-    100: { light: "0 0.3125rem 0.3125rem -0.15625rem rgba(0,0,0,.03), 0 0.1875rem 0.1875rem -0.09375rem #00000005, 0 0.125rem 0.125rem -0.0625rem #00000005, 0 0.0625rem 0.0625rem -0.03125rem #00000008, 0 0.03125rem 0.03125rem 0 #0000000a, 0 0 0 0.0625rem #0000000f", dark: "0 0 0 1px #ffffff12, 0 1px 2px 0 #00000040" }
-    200: { light: "0 0.5rem 0.625rem -0.3125rem rgba(0,0,0,.08), 0 0.3125rem 0.3125rem -0.15625rem #00000008, 0 0.1875rem 0.1875rem -0.09375rem #00000005, 0 0.125rem 0.125rem -0.0625rem #00000005, 0 0.0625rem 0.0625rem -0.03125rem #00000008, 0 0.03125rem 0.03125rem 0 #0000000a, 0 0 0 0.0625rem #0000000f", dark: "0 0 0 1px #ffffff14, 0 4px 8px -2px #00000059" }
-    300: { light: "0 0.5rem 1.5rem -0.5rem #00000047, 0 0.5rem 1rem -0.25rem #0000000d, 0 0.1875rem 0.375rem 0 #0000000d, 0 0.125rem 0.25rem 0 #0000000d, 0 0.0625rem 0.125rem 0 #0000000d, 0 0 0 0.0625rem #0000000f", dark: "0 0 0 1px #ffffff1a, 0 8px 24px -8px #00000073" }
-    600: { light: "0 1.5rem 3.5rem -0.75rem #0000003d, 0 1.5rem 1.5rem -0.75rem #0000001f, 0 0.1875rem 0.375rem 0 #0000000d, 0 0.125rem 0.25rem 0 #0000000d, 0 0.0625rem 0.125rem 0 #0000000d, 0 0 0 0.0625rem #00000012", dark: "0 0 0 1px #ffffff1f, 0 24px 56px -12px #00000099" }
-    container: { light: "0 0 0.125rem 0 rgba(0,0,0,.24), 0 0.125rem 0.75rem 0 #00000005, 0 0.25rem 1rem 0 #00000005, 0 0.25rem 3rem 0 #00000005", dark: "0 0 0 1px #ffffff14, 0 2px 12px 0 #00000040" }
-    input: { light: "0 0.125rem 0.1875rem -0.0625rem rgba(0,0,0,.04), 0 0.1875rem 0.25rem -0.09375rem #0000000a, 0 0 0 0.0625rem #00000021", dark: "0 0.125rem 0.1875rem -0.0625rem #00000040, 0 0 0 0.0625rem #ffffff1f" }
-    input-focus: { light: "0 0.125rem 0.1875rem -0.0625rem rgba(0,0,0,.04), 0 0.1875rem 0.25rem -0.09375rem #0000000a, 0 0.25rem 0.3125rem -0.125rem #0000000a, 0 0 0 0.0625rem rgba(80,131,240,1), 0 0 0 0.1875rem #3573f60f, 0 0.25rem 1.25rem 0.125rem #3573f60f, inset 0 0 0.5rem 0.0625rem #3573f60d", dark: "0 0 0 0.0625rem #7aa7ff, 0 0 0 0.1875rem #7aa7ff26, 0 0.25rem 1.25rem 0.125rem #7aa7ff1a" }
-    input-critical: { light: "0 0 0 0.0625rem #eb0014, 0 0.25rem 0.3125rem -0.125rem #0000000a, 0 0.1875rem 0.25rem -0.09375rem #0000000a, 0 0.125rem 0.1875rem -0.0625rem #0000000a, inset 0 0 0.5rem 0.0625rem #e03d500d", dark: "0 0 0 0.0625rem #ff5a61, 0 0 0 0.1875rem #ff5a6126" }
-    input-critical-focus: { light: "0 0 0.5rem 0.0625rem rgba(255,43,58,.05) inset, 0 0 0 0.1875rem #ff2b3a24, 0 0 0 0.0625rem #ff2b3a, 0 0.25rem 0.3125rem -0.125rem #0000000a, 0 0.1875rem 0.25rem -0.09375rem #0000000a, 0 0.125rem 0.1875rem -0.0625rem #0000000a", dark: "0 0 0 0.0625rem #ff5a61, 0 0 0 0.1875rem #ff5a6133, 0 0 0.5rem 0.0625rem #ff5a611a inset" }
-    item-focus: { light: "inset 0 0 0 0.0625rem rgba(80,131,240,1), inset 0 0 0.5rem 0.0625rem #5083f00d, inset 0 0.25rem 1.25rem 0.125rem #5083f00f", dark: "inset 0 0 0 0.0625rem #7aa7ff, inset 0 0 0.5rem 0.0625rem #7aa7ff14" }
-    popover: { light: "0 0.125rem 0.125rem -0.0625rem rgba(0,0,0,.06), 0 0.1875rem 0.25rem -0.125rem #0000000f, 0 0.375rem 0.5rem -0.1875rem #0000000f, 0 0.75rem 1rem -0.25rem #0000000f, 0 0 0 0.0625rem #00000014", dark: "0 0 0 1px #ffffff1f, 0 4px 8px -2px #00000059, 0 12px 16px -4px #00000040" }
-    dialog: { light: "0 0.125rem 0.1875rem -0.0625rem rgba(0,0,0,.06), 0 0.25rem 0.375rem -0.125rem #0000000f, 0 0.5rem 0.75rem -0.25rem #0000000f, 0 1rem 1.5rem -0.375rem #0000000f, 0 2rem 3rem -0.5rem #0000000f, 0 0 0 0.0625rem #00000014", dark: "0 0 0 1px #ffffff1f, 0 16px 24px -6px #00000059, 0 32px 48px -8px #00000073" }
-    toast: { light: "0 0.125rem 0.25rem -0.0625rem #00000014, 0 0.25rem 0.5rem -0.125rem #00000014, 0 0.5rem 1rem -0.25rem #00000014, 0 1rem 2rem -0.5rem #00000014, 0 0 0 0.0625rem #00000014", dark: "0 0 0 1px #ffffff1f, 0 8px 16px -4px #00000059, 0 16px 32px -8px #00000059" }
-    save-bar: { light: "0 0 0 0.0625rem #dcdcdc2e, 0 0.0625rem 0.125rem 0 #00000026, 0 0.1875rem 0.375rem -0.1875rem #00000026, 0 1.5rem 3.5rem -0.75rem #000000b8", dark: "0 0 0 1px #ffffff1f, 0 3px 6px -3px #00000059, 0 24px 56px -12px #000000b3" }
-    button-primary: { light: "0 0.0625rem 0.03125rem -0.03125rem #00000021, 0 0.0625rem 0.125rem -0.03125rem #00000021, 0 0.25rem 0.375rem -0.125rem #00000021, 0 0.125rem 0.1875rem -0.09375rem #00000021, inset 0 0 0.25rem 0.0625rem #101010, inset 0 0 0.25rem 0.125rem #ffffff1a, inset 0 0 0.75rem -0.375rem #ffffffbf", dark: "0 0 0 1px #ffffff26 inset, 0 1px 2px 0 #00000040" }
-    button-hover: { light: "0 0.0625rem 0 0 #ebebeb inset, -0.0625rem 0 0 0 #ebebeb inset, 0.0625rem 0 0 0 #ebebeb inset, 0 -0.0625rem 0 0 #cccccc inset", dark: "0 1px 0 0 #ffffff1a inset, -1px 0 0 0 #ffffff1a inset, 1px 0 0 0 #ffffff1a inset, 0 -1px 0 0 #ffffff26 inset" }
-    nav-selected: { light: "0 1px 0 0 #ffffff14 inset, 0 0 0 1px #ffffff0d inset", dark: "0 1px 0 0 #ffffff14 inset, 0 0 0 1px #ffffff0d inset" }
+    bevel: { light: "0.0625rem 0 0 0 #00000021 inset, -0.0625rem 0 0 0 #00000021 inset, 0 -0.0625rem 0 0 #0000002b inset, 0 0.0625rem 0 0 #cccccc80 inset" }
+    100: { light: "0 0.3125rem 0.3125rem -0.15625rem rgba(0,0,0,.03), 0 0.1875rem 0.1875rem -0.09375rem #00000005, 0 0.125rem 0.125rem -0.0625rem #00000005, 0 0.0625rem 0.0625rem -0.03125rem #00000008, 0 0.03125rem 0.03125rem 0 #0000000a, 0 0 0 0.0625rem #0000000f" }
+    200: { light: "0 0.5rem 0.625rem -0.3125rem rgba(0,0,0,.08), 0 0.3125rem 0.3125rem -0.15625rem #00000008, 0 0.1875rem 0.1875rem -0.09375rem #00000005, 0 0.125rem 0.125rem -0.0625rem #00000005, 0 0.0625rem 0.0625rem -0.03125rem #00000008, 0 0.03125rem 0.03125rem 0 #0000000a, 0 0 0 0.0625rem #0000000f" }
+    300: { light: "0 0.5rem 1.5rem -0.5rem #00000047, 0 0.5rem 1rem -0.25rem #0000000d, 0 0.1875rem 0.375rem 0 #0000000d, 0 0.125rem 0.25rem 0 #0000000d, 0 0.0625rem 0.125rem 0 #0000000d, 0 0 0 0.0625rem #0000000f" }
+    600: { light: "0 1.5rem 3.5rem -0.75rem #0000003d, 0 1.5rem 1.5rem -0.75rem #0000001f, 0 0.1875rem 0.375rem 0 #0000000d, 0 0.125rem 0.25rem 0 #0000000d, 0 0.0625rem 0.125rem 0 #0000000d, 0 0 0 0.0625rem #00000012" }
+    container: { light: "0 0 0.125rem 0 rgba(0,0,0,.24), 0 0.125rem 0.75rem 0 #00000005, 0 0.25rem 1rem 0 #00000005, 0 0.25rem 3rem 0 #00000005" }
+    input: { light: "0 0.125rem 0.1875rem -0.0625rem rgba(0,0,0,.04), 0 0.1875rem 0.25rem -0.09375rem #0000000a, 0 0 0 0.0625rem #00000021" }
+    input-focus: { light: "0 0.125rem 0.1875rem -0.0625rem rgba(0,0,0,.04), 0 0.1875rem 0.25rem -0.09375rem #0000000a, 0 0.25rem 0.3125rem -0.125rem #0000000a, 0 0 0 0.0625rem rgba(80,131,240,1), 0 0 0 0.1875rem #3573f60f, 0 0.25rem 1.25rem 0.125rem #3573f60f, inset 0 0 0.5rem 0.0625rem #3573f60d" }
+    input-critical: { light: "0 0 0 0.0625rem #eb0014, 0 0.25rem 0.3125rem -0.125rem #0000000a, 0 0.1875rem 0.25rem -0.09375rem #0000000a, 0 0.125rem 0.1875rem -0.0625rem #0000000a, inset 0 0 0.5rem 0.0625rem #e03d500d" }
+    input-critical-focus: { light: "0 0 0.5rem 0.0625rem rgba(255,43,58,.05) inset, 0 0 0 0.1875rem #ff2b3a24, 0 0 0 0.0625rem #ff2b3a, 0 0.25rem 0.3125rem -0.125rem #0000000a, 0 0.1875rem 0.25rem -0.09375rem #0000000a, 0 0.125rem 0.1875rem -0.0625rem #0000000a" }
+    item-focus: { light: "inset 0 0 0 0.0625rem rgba(80,131,240,1), inset 0 0 0.5rem 0.0625rem #5083f00d, inset 0 0.25rem 1.25rem 0.125rem #5083f00f" }
+    popover: { light: "0 0.125rem 0.125rem -0.0625rem rgba(0,0,0,.06), 0 0.1875rem 0.25rem -0.125rem #0000000f, 0 0.375rem 0.5rem -0.1875rem #0000000f, 0 0.75rem 1rem -0.25rem #0000000f, 0 0 0 0.0625rem #00000014" }
+    dialog: { light: "0 0.125rem 0.1875rem -0.0625rem rgba(0,0,0,.06), 0 0.25rem 0.375rem -0.125rem #0000000f, 0 0.5rem 0.75rem -0.25rem #0000000f, 0 1rem 1.5rem -0.375rem #0000000f, 0 2rem 3rem -0.5rem #0000000f, 0 0 0 0.0625rem #00000014" }
+    toast: { light: "0 0.125rem 0.25rem -0.0625rem #00000014, 0 0.25rem 0.5rem -0.125rem #00000014, 0 0.5rem 1rem -0.25rem #00000014, 0 1rem 2rem -0.5rem #00000014, 0 0 0 0.0625rem #00000014" }
+    save-bar: { light: "0 0 0 0.0625rem #dcdcdc2e, 0 0.0625rem 0.125rem 0 #00000026, 0 0.1875rem 0.375rem -0.1875rem #00000026, 0 1.5rem 3.5rem -0.75rem #000000b8" }
+    button-primary: { light: "0 0.0625rem 0.03125rem -0.03125rem #00000021, 0 0.0625rem 0.125rem -0.03125rem #00000021, 0 0.25rem 0.375rem -0.125rem #00000021, 0 0.125rem 0.1875rem -0.09375rem #00000021, inset 0 0 0.25rem 0.0625rem #101010, inset 0 0 0.25rem 0.125rem #ffffff1a, inset 0 0 0.75rem -0.375rem #ffffffbf" }
+    button-hover: { light: "0 0.0625rem 0 0 #ebebeb inset, -0.0625rem 0 0 0 #ebebeb inset, 0.0625rem 0 0 0 #ebebeb inset, 0 -0.0625rem 0 0 #cccccc inset" }
+    nav-selected: { light: "0 1px 0 0 #ffffff14 inset, 0 0 0 1px #ffffff0d inset" }
 
 motion:
   primitive:
@@ -481,7 +381,7 @@ This file is the single source of truth. Every color, type preset, radius, shado
 
 | Foundation | Where it comes from |
 | --- | --- |
-| Color | Live `--p-color-*` tokens (light) with hand-tuned dark twins. Primitives → roles → Tailwind utilities. |
+| Color | Live `--p-color-*` tokens (light). Single theme, as Shopify Admin has no dark mode. Primitives → roles → Tailwind utilities. |
 | Type | `ShopifyInter` stack, base 13px / 20px, tracking −0.01em at body sizes; display sizes tighten to −0.02em. |
 | Shape | 4 / 8 / 12 / 16 / 20 / 24 px steps; controls sit on `rounded-sm` (8px), filled inputs on `rounded-md` (12px). |
 | Elevation | Polaris shadows 100 / 200 / 300 / 600 plus `container`, `input`, `input-focus`, `item-focus`, `popover`, `dialog`, `toast`, `save-bar`. |
@@ -493,7 +393,7 @@ This file is the single source of truth. Every color, type preset, radius, shado
 2. **Buttons are pills** (`rounded-pill`), 32px tall (`size="md"`), label 13/500. Primary is near-black (`bg-accent`) with white text; secondary is white with a bevel ring; tertiary is text-only.
 3. **Inputs are 32px**, white, `rounded-sm` (8px), ringed with `shadow-input`; focus uses `shadow-input-focus`; errors use `shadow-input-critical`.
 4. **Cards** are `surface-card` with `rounded-lg` inside the app frame and `rounded-xl` for the standalone form/card container (see `Card` `radius` prop), `shadow-container` / `shadow-100` and no hard border.
-5. **Sidebar navigation is dark** (`nav-surface`) in both themes, 220px expanded / 60px condensed, items 28px tall, 8px radius, active item uses `nav-item-active` with white text.
-6. **The app frame is a dark canvas with a white (dark: `#1a1a1a`) rounded surface** inset 4px from the viewport, radius 16px.
+5. **Sidebar navigation is dark** (`nav-surface`), 220px expanded / 60px condensed, items 28px tall, 8px radius, active item uses `nav-item-active` with white text.
+6. **The app frame is a dark canvas with a white rounded surface** inset 4px from the viewport, radius 16px.
 
 See each component's `.meta.ts` for when not to use it and what to use instead.

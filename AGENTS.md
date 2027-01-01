@@ -14,5 +14,5 @@ Polaris Admin design system, measured from the live Shopify admin (store `my-sto
 - Before committing: `bun run ds:validate`, `bun run typecheck`, `bun run lint`, `bun run build`.
 
 ## Layout
-- `packages/ui` — `@polaris-ds/ui`: components (85), meta, generated theme and tokens, generator + validator scripts.
+- `packages/ui` — `@polaris-ds/ui`: components (84), meta, generated theme and tokens, generator + validator scripts.
 - `apps/docs` — Next.js 16 showcase (home) and pattern screens (`/patterns/home`, `/patterns/orders`, `/patterns/products`, `/patterns/add-product`, `/patterns/settings`).

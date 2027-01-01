@@ -1,7 +1,6 @@
 import { ArrowUpRight, Github } from "lucide-react";
 import { Badge } from "@polaris-ds/ui/components/badge";
 import { PolarisIcon } from "@polaris-ds/ui/components/polaris-icon";
-import { ThemeSwitcher } from "@polaris-ds/ui/components/theme-switcher";
 import { exampleLinks, foundationLinks, patternLinks, sections } from "./_showcase/registry";
 import { ShowcaseSection } from "./_showcase/showcase-grid";
 import { Foundations } from "./_showcase/foundations";
@@ -9,7 +8,7 @@ import { ExamplesSection } from "./_showcase/examples";
 import { Hero } from "./_showcase/hero";
 
 function NavLabel({ children }: { children: React.ReactNode }) {
-  return <span className="px-2 pb-1 text-body-sm font-medium text-content-tertiary">{children}</span>;
+  return <span className="px-2 pb-1 text-body-sm font-medium text-nav-foreground-quiet">{children}</span>;
 }
 
 export default function Home() {
@@ -26,42 +25,41 @@ export default function Home() {
             <a href="https://github.com/Ernand29/polaris-ds" target="_blank" rel="noreferrer" aria-label="View on GitHub" className="inline-flex size-8 items-center justify-center rounded-full bg-surface-card text-icon shadow-bevel outline-none transition-colors hover:bg-surface-hover focus-visible:shadow-input-focus">
               <Github className="size-4" />
             </a>
-            <ThemeSwitcher />
           </div>
         </div>
       </header>
 
       <div className="mx-auto flex w-full max-w-360 flex-1">
-        <aside className="sticky top-0 -mt-14 hidden h-dvh w-64 shrink-0 overflow-y-auto border-r border-border pt-14 lg:block">
+        <aside className="sticky top-0 -mt-14 hidden h-dvh w-64 shrink-0 overflow-y-auto border-r border-nav-border bg-nav-surface pt-14 text-nav-foreground [scrollbar-color:var(--color-nav-border)_transparent] [scrollbar-width:thin] lg:block">
           <div className="flex flex-col gap-6 px-4 py-8">
             <nav aria-label="Foundations" className="flex flex-col gap-0.5">
               <NavLabel>Foundations</NavLabel>
               {foundationLinks.map((l) => (
-                <a key={l.href} href={l.href} className="rounded-sm px-2 py-1.5 text-label-md text-content-secondary hover:bg-surface-hover hover:text-content-primary">{l.label}</a>
+                <a key={l.href} href={l.href} className="rounded-sm px-2 py-1.5 text-label-md text-nav-foreground transition-colors hover:bg-nav-item-hover hover:text-nav-foreground-strong">{l.label}</a>
               ))}
             </nav>
             <nav aria-label="Components" className="flex flex-col gap-0.5">
               <NavLabel>Components</NavLabel>
               {sections.map((s) => (
-                <a key={s.id} href={`#${s.id}`} className="rounded-sm px-2 py-1.5 text-label-md text-content-secondary hover:bg-surface-hover hover:text-content-primary">{s.title}</a>
+                <a key={s.id} href={`#${s.id}`} className="rounded-sm px-2 py-1.5 text-label-md text-nav-foreground transition-colors hover:bg-nav-item-hover hover:text-nav-foreground-strong">{s.title}</a>
               ))}
             </nav>
             <nav aria-label="Examples" className="flex flex-col gap-0.5">
               <NavLabel>Examples</NavLabel>
               {exampleLinks.map((l) => (
-                <a key={l.href} href={l.href} className="rounded-sm px-2 py-1.5 text-label-md text-content-secondary hover:bg-surface-hover hover:text-content-primary">{l.label}</a>
+                <a key={l.href} href={l.href} className="rounded-sm px-2 py-1.5 text-label-md text-nav-foreground transition-colors hover:bg-nav-item-hover hover:text-nav-foreground-strong">{l.label}</a>
               ))}
             </nav>
             <nav aria-label="Patterns" className="flex flex-col gap-0.5">
               <NavLabel>Patterns</NavLabel>
               {patternLinks.map((p) => (
-                <a key={p.href} href={p.href} className="flex items-center justify-between rounded-sm px-2 py-1.5 text-label-md text-content-secondary hover:bg-surface-hover hover:text-content-primary">
+                <a key={p.href} href={p.href} className="flex items-center justify-between rounded-sm px-2 py-1.5 text-label-md text-nav-foreground transition-colors hover:bg-nav-item-hover hover:text-nav-foreground-strong">
                   {p.label}
-                  <ArrowUpRight className="size-3.5 text-content-tertiary" />
+                  <ArrowUpRight className="size-3.5 text-nav-foreground-quiet" />
                 </a>
               ))}
             </nav>
-            <div className="px-2 text-body-sm text-content-tertiary">Every component ships with a <span className="font-mono">.meta.ts</span>: when not to use it, what to use instead and a canonical example.</div>
+            <div className="px-2 text-body-sm text-nav-foreground-quiet">Every component ships with a <span className="font-mono">.meta.ts</span>: when not to use it, what to use instead and a canonical example.</div>
           </div>
         </aside>
 

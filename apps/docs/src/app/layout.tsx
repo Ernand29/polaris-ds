@@ -9,7 +9,7 @@ const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mo
 
 export const metadata: Metadata = {
   title: "Polaris Admin — Design System",
-  description: "Shopify Admin (Polaris) design system, measured from the live admin: 83 components, tokens and motion.",
+  description: "Shopify Admin (Polaris) design system, measured from the live admin: 84 components, tokens and motion. Light theme only, like Shopify Admin.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

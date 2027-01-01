@@ -1,6 +1,6 @@
 # Polaris Admin Design System
 
-A code implementation of the **Shopify Admin (Polaris)** design system, measured from the live admin of store `my-store`: **85 React components**, tokens and motion on Next.js 16, Tailwind v4 and React 19, with a validator and lint rules that keep screens on-system.
+A code implementation of the **Shopify Admin (Polaris)** design system, measured from the live admin of store `my-store`: **84 React components**, tokens and motion on Next.js 16, Tailwind v4 and React 19, with a validator and lint rules that keep screens on-system.
 
 > Unofficial. Not affiliated with or endorsed by Shopify. "Shopify", "Polaris" and the Shopify logo are trademarks of Shopify Inc.
 >
@@ -11,8 +11,8 @@ A code implementation of the **Shopify Admin (Polaris)** design system, measured
 ## Highlights
 
 - **One source of truth.** Colors, typography, radii, shadows, spacing and motion live in [`packages/ui/DESIGN.md`](packages/ui/DESIGN.md). A generator turns it into Tailwind v4 theme CSS and typed TypeScript tokens (`bun run ds:theme`).
-- **118 semantic color roles.** (`bg-surface-card`, `text-content-secondary`, `border-border-focus`, `shadow-input-focus`, `bg-fill-tertiary`, `fill-success-accent`…) with dark twins, so light and dark follow from one `.dark` class. Values were read from the admin's computed `--p-*` tokens; accent fills for progress/gauge come from `.Polaris-ProgressBar`.
-- **85 components, each with rules.** Every component ships with a `.meta.ts` holding when not to use it, what to use instead, aliases, motion and a canonical example. The showcase renders all of them in every state.
+- **118 semantic color roles, one light theme.** (`bg-surface-card`, `text-content-secondary`, `border-border-focus`, `shadow-input-focus`, `bg-fill-tertiary`, `fill-success-accent`…) Values were read from the admin's computed `--p-*` tokens; accent fills for progress/gauge come from `.Polaris-ProgressBar`. Shopify Admin has no dark mode, so tokens carry no dark twins or `.dark` block and `ThemeScript` enforces light.
+- **84 components, each with rules.** Every component ships with a `.meta.ts` holding when not to use it, what to use instead, aliases, motion and a canonical example. The showcase renders all of them in every state.
 - **Grounded in Shopify Admin.** `Note` and `Banner` use the four real Polaris Banner tones (`info`, `success`, `warning` → caution surface, `critical`); `Gauge`, `PieGauge` and `Progress` use the Polaris ProgressBar accent tokens (`bg-brand-accent`, `bg-success-accent`, `bg-critical-accent`, `bg-highlight-accent`, `bg-fill-tertiary` track).
 - **Enforced, not just documented.** `bun run ds:validate` fails if generated files drift from `DESIGN.md`, if a component lacks meta, if the showcase registry misses one, or if components/screens use raw hex colors. ESLint (`@shadcn/lint`) blocks raw colors, off-token arbitrary values and restyling.
 - **Motion that respects the user.** 24 motion tokens (durations, easings + semantic pairs); transitions read `--motion-*` tokens; `prefers-reduced-motion` zeroes them.
@@ -25,11 +25,11 @@ The showcase renders every component in every state; foundations are shown in us
 <table>
   <tr>
     <td width="50%"><img src=".github/assets/showcase-actions.webp" alt="Showcase: Actions &amp; inputs — button variants/sizes/states, button groups, load more, copy and toggle"></td>
-    <td width="50%"><img src=".github/assets/showcase-feedback-dark.webp" alt="Showcase in dark mode: Feedback &amp; status — Notes in every Polaris tone, toasts and badges"></td>
+    <td width="50%"><img src=".github/assets/showcase-feedback.webp" alt="Showcase: Feedback &amp; status — Notes in every Polaris tone, toasts and badges"></td>
   </tr>
   <tr>
     <td align="center"><sub>Showcase: actions &amp; inputs</sub></td>
-    <td align="center"><sub>Showcase: feedback &amp; status, dark mode</sub></td>
+    <td align="center"><sub>Showcase: feedback &amp; status</sub></td>
   </tr>
   <tr>
     <td><img src=".github/assets/pattern-home.webp" alt="Home dashboard pattern in light mode: dark admin sidebar, trial lock bar, welcome heading, prompt composer and three setup cards built from the design system"></td>
@@ -49,14 +49,14 @@ The showcase renders every component in every state; foundations are shown in us
 
 ## What's inside
 
-| Category | Components (85) |
+| Category | Components (84) |
 | --- | --- |
 | Actions & inputs | Button, SplitButton, ButtonGroup, LoadMoreButton, CopyButton, Toggle, Input, Textarea, SearchInput, ClearableInput |
 | Selection & forms | Select, Combobox, MultiSelect, Checkbox, RadioGroup, Switch, Slider, Choicebox, Label, ErrorMessage, Fieldset, AddressInput, DestructiveConfirmationInput, Calendar |
 | Feedback & status | Note, toast(), Toaster, Badge, StatusDot, Feedback, Progress, Gauge, PieGauge, Skeleton, Spinner, LoadingDots, Thumbnail |
 | Banners & states | Banner, CalloutCard, ErrorCard, EmptyState |
 | Navigation & data | Tabs, Breadcrumbs, Pagination, FilterParams, PageHeader, Entity, DescriptionList, Table |
-| Navigation & utilities | KeyboardInput, Collapse, ShowMore, ThemeSwitcher, ThemeScope, ThemeScript |
+| Navigation & utilities | KeyboardInput, Collapse, ShowMore, ThemeScope, ThemeScript |
 | Page layout | Card, GridSystem, Separator, Scroller, SideNav, SettingsLayout |
 | Overlays | ActionMenu, DotsMenu, ContextMenu, Popover, Tooltip, Modal, DestructiveActionModal, Sheet, Drawer, CommandMenu |
 | Data, code & media | Avatar, AvatarGroup, Code, CodeBlock, Snippet, Terminal, TextWithCopyButton, MiddleTruncate, RelativeTime, JsonView, FileTree |
@@ -76,7 +76,7 @@ The showcase renders every component in every state; foundations are shown in us
 │   ├── DESIGN.md            tokens and rules (source of truth)
 │   ├── scripts/             ds-theme (generator) and ds-validate (validator)
 │   └── src/
-│       ├── components/      85 components + *.meta.ts + motion/motion.css
+│       ├── components/      84 components + *.meta.ts + motion/motion.css
 │       ├── lib/             cn() with registered token vocabularies, button-variants (server-safe), generated tokens
 │       └── styles/          generated theme and the package stylesheet
 └── apps/docs                Next.js app: showcase (home), examples and pattern screens
@@ -96,7 +96,7 @@ bun run dev
 
 Then open:
 
-- `http://localhost:3000` — the showcase: hero, foundations, every component section (85 components in every state), Notification settings example. The theme follows the system by default (light or dark), with a toggle in the header.
+- `http://localhost:3000` — the showcase: hero, foundations, every component section (84 components in every state), Notification settings example. It renders in the single light theme Shopify Admin uses (no dark mode, no theme toggle).
 - `http://localhost:3000/patterns/home` (also `orders`, `products`, `add-product`, `settings`) — full admin screens built only from the package.
 
 ### Scripts

@@ -27,16 +27,13 @@ const nestedSurfaces = [
   { role: "surface-sunken", cls: "bg-surface-sunken", label: "surface-sunken" },
 ];
 
-function ColorTile({ name, light, dark }: { name: string; light: string; dark: string }) {
+function ColorTile({ name, value }: { name: string; value: string }) {
   return (
     <div className="flex flex-col overflow-hidden rounded-[10px] border border-border-secondary bg-surface-card">
-      <div className="flex h-12 w-full">
-        <div className="h-full w-1/2" style={{ backgroundColor: light }} />
-        <div className="h-full w-1/2" style={{ backgroundColor: dark }} />
-      </div>
+      <div className="h-12 w-full" style={{ backgroundColor: value }} />
       <div className="flex flex-col px-2.5 py-1.5">
         <span className="truncate text-body-sm font-semibold">{name}</span>
-        <span className="truncate font-mono text-[11px] leading-4 text-content-tertiary">{light} · {dark}</span>
+        <span className="truncate font-mono text-[11px] leading-4 text-content-tertiary">{value}</span>
       </div>
     </div>
   );
@@ -45,7 +42,6 @@ function ColorTile({ name, light, dark }: { name: string; light: string; dark: s
 export function Foundations() {
   const roleEntries = Object.entries(roleHex);
   const primLight = colorPrimitives.light as Record<string, string>;
-  const primDark = colorPrimitives.dark as Record<string, string>;
   const statics = Object.entries(colorPrimitives.static as Record<string, string>).filter(([k]) => !/^avatar-/.test(k));
   return (
     <>
@@ -53,16 +49,16 @@ export function Foundations() {
         id="color"
         group="Foundations"
         title="Color"
-        note="Each text role as a sentence on every surface it sits on, with the measured contrast. ✕ marks anything under 4.5:1. Below: the nested surfaces, then the full token reference generated from DESIGN.md."
+        note="Each text role as a sentence on every surface it sits on, with the measured contrast in the single light theme. ✕ marks anything under 4.5:1. Below: the nested surfaces, then the full token reference generated from DESIGN.md."
       >
         <ColorContrast />
 
         <div className="flex flex-col gap-3">
           <h3 className="text-heading-lg text-content-primary">Surfaces nested: <span className="font-mono text-body-md font-normal text-content-secondary">page › subtle › sunken</span></h3>
           <div className={`rounded-xl p-4 ${nestedSurfaces[0].cls}`}>
-            <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-content-tertiary"><span>{nestedSurfaces[0].label}</span><span>{roleHex[nestedSurfaces[0].role]?.light}</span></div>
+            <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-content-tertiary"><span>{nestedSurfaces[0].label}</span><span>{roleHex[nestedSurfaces[0].role]}</span></div>
             <div className={`rounded-lg p-4 ${nestedSurfaces[1].cls}`}>
-              <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-content-tertiary"><span>{nestedSurfaces[1].label}</span><span>{roleHex[nestedSurfaces[1].role]?.light}</span></div>
+              <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-content-tertiary"><span>{nestedSurfaces[1].label}</span><span>{roleHex[nestedSurfaces[1].role]}</span></div>
               <div className={`rounded-md border border-border-secondary p-4 ${nestedSurfaces[2].cls}`}>
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex flex-col">
@@ -79,24 +75,24 @@ export function Foundations() {
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-1">
             <h3 className="text-heading-lg text-content-primary">Token reference</h3>
-            <p className="max-w-2xl text-body-md text-content-secondary">{roleEntries.length} semantic roles + {Object.keys(primLight).length} light primitives with dark twins + {statics.length} static brand/nav colours. Each tile shows light on the left, dark on the right.</p>
+            <p className="max-w-2xl text-body-md text-content-secondary">{roleEntries.length} semantic roles + {Object.keys(primLight).length} primitives + {statics.length} static brand/nav colours — one light theme, matching Shopify Admin.</p>
           </div>
           <div className="flex flex-col gap-3">
             <h4 className="text-label-md font-semibold text-content-primary">Semantic roles <span className="font-normal text-content-tertiary">— components use only these</span></h4>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
-              {roleEntries.map(([role, v]) => <ColorTile key={role} name={role} light={v.light} dark={v.dark} />)}
+              {roleEntries.map(([role, v]) => <ColorTile key={role} name={role} value={v} />)}
             </div>
           </div>
           <div className="flex flex-col gap-3">
-            <h4 className="text-label-md font-semibold text-content-primary">Primitives <span className="font-normal text-content-tertiary">— scale, light and dark twins</span></h4>
+            <h4 className="text-label-md font-semibold text-content-primary">Primitives <span className="font-normal text-content-tertiary">— light scale</span></h4>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
-              {Object.keys(primLight).map((k) => <ColorTile key={k} name={k} light={primLight[k]} dark={primDark[k] ?? primLight[k]} />)}
+              {Object.keys(primLight).map((k) => <ColorTile key={k} name={k} value={primLight[k]} />)}
             </div>
           </div>
           <div className="flex flex-col gap-3">
-            <h4 className="text-label-md font-semibold text-content-primary">Static <span className="font-normal text-content-tertiary">— same in both modes</span></h4>
+            <h4 className="text-label-md font-semibold text-content-primary">Static <span className="font-normal text-content-tertiary">— brand, nav and avatars</span></h4>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-6">
-              {statics.map(([k, v]) => <ColorTile key={k} name={k} light={v} dark={v} />)}
+              {statics.map(([k, v]) => <ColorTile key={k} name={k} value={v} />)}
             </div>
           </div>
         </div>
