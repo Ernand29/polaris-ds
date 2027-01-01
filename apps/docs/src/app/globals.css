@@ -6,3 +6,10 @@
     @apply bg-surface-subtle font-sans text-content-primary antialiased;
   }
 }
+
+@layer utilities {
+  .nav-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ds-nav-border) transparent;
+  }
+}

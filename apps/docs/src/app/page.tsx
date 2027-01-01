@@ -30,7 +30,7 @@ export default function Home() {
       </header>
 
       <div className="mx-auto flex w-full max-w-360 flex-1">
-        <aside className="sticky top-0 -mt-14 hidden h-dvh w-64 shrink-0 overflow-y-auto border-r border-nav-border bg-nav-surface pt-14 text-nav-foreground [scrollbar-color:var(--color-nav-border)_transparent] [scrollbar-width:thin] lg:block">
+        <aside className="sticky top-0 -mt-14 hidden h-dvh w-64 shrink-0 overflow-y-auto border-r border-nav-border bg-nav-surface pt-14 text-nav-foreground nav-scrollbar lg:block">
           <div className="flex flex-col gap-6 px-4 py-8">
             <nav aria-label="Foundations" className="flex flex-col gap-0.5">
               <NavLabel>Foundations</NavLabel>
